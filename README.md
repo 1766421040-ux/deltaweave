@@ -20,6 +20,33 @@
 
 [完整对照与失败复盘](docs/menu.md) · [逐提示模型输出](experiments/menu-v1/calls.jsonl) · [冻结协议](research/protocol-menu-v1.md) · [控制器源码](src/deltaweave/action_menu.py)
 
+## 旧解仍然可行，缓存就能继续用吗？
+
+同一批 12 个项目在 2026-10-28 和 2026-12-26 的 PyPI 公开索引里多了 8 个版本。按原取样规则将新增候选一次性写入本地数据库，候选从 37 个增至 45 个。用两次观察的端点做对照，只检查给定池内、目标 Python 3.11.8 的声明约束。
+
+**24 个旧解在新池内全都可行。但只跟踪上次读到的行，有 18 个结果与新池从头求解不同。** 其中 13 个查询选中了不同版本，另 5 个仅缺少新证据。按项目跟踪读取范围、按条件跟踪及自适应策略都与全量重算一致。这轮不调用模型。
+
+| 查询方式 | 版本选择变化 | 仅引用变化 | 完整输出不变 |
+|---|---:|---:|---:|
+| 12 个根项目，不限制根版本 | 9 | 0 | 3 |
+| 12 个根项目，固定旧池最高稳定未撤回根版本 | 4 | 5 | 3 |
+
+例如 `httpx` 可以从 0.28.1 升到 0.29.0。把根固定回 0.28.1，依赖的 `certifi` 和 `idna` 仍会变化。新增文件从未出现在旧读取记录里，逐条检查已有引用无法发现它们。
+
+**候选池如何取样也会改变结论。** 原池没有选入两次索引里都存在的 `typing-extensions 4.16.0`。事后只补入这一份元数据，24 个查询中又有 7 个改变了版本选择。两个对照的分母相同，变化有重叠。[查看独立枚举与一行对照](docs/index-choice-audit.md)。
+
+[下载交互回放](docs/index-delta.html?raw=1) · [实验与逐条证据](docs/index-delta.md) · [冻结口径](docs/index-delta-protocol.md) · [两次索引与取样事实](experiments/index-delta-v1/observations.json)
+
+![同一份 httpx 查询在两次观察之间的旧答案、仅检查旧行的结果和新池重算结果](docs/figures/index-delta.png)
+
+下载 HTML 后可离线打开。安装项目依赖后，在仓库根目录可运行以下命令。复核不访问 PyPI，不下载或安装实验中的包。完整索引的原始响应没有随仓库再分发，离线比对使用文件描述指纹、已选元数据与记录的摘要。
+
+```bash
+PYTHONPATH=src python3 scripts/benchmark_index_delta.py verify experiments/index-delta-v1
+python3 scripts/verify_index_choices.py
+PYTHONPATH=src python3 scripts/export_index_delta.py experiments/index-delta-v1 --output runs/index.html
+```
+
 ## 研究结论与证据
 
 最终有限状态回放中，full/coarse/predicate/adaptive 通过全部 384 个状态转换；只跟踪已返回记录的消融漏掉 82 个转换。原因是新增候选和空查询变非空没有旧引用边。

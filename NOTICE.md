@@ -26,3 +26,13 @@ LightRAG, Graphiti, Pathway and Debezium were studied as references; their full
 systems were not benchmarked here. Pathway's core licensing is not represented
 as MIT. See [research/prior-work.md](research/prior-work.md) for reading scope and
 mechanism comparisons.
+
+The separate two-observation study in [index-delta-v1](experiments/index-delta-v1/)
+uses the same twelve [PyPI Simple API](https://docs.pypi.org/api/index-api/) projects.
+It includes file descriptor fingerprints for two observations, plus factual
+attributes of added files and selected file-level core metadata. The [one-file
+sensitivity check](docs/index-choice-audit.md) additionally uses a previously
+omitted, already published file. Upstream publishers retain their rights.
+The repository does not redistribute package distributions, the full Simple
+API responses or raw core metadata. The offline results concern a sampled
+candidate set, not a reconstruction of PyPI history or compatibility in use.

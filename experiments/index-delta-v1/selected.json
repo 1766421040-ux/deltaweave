@@ -1,0 +1,184 @@
+[
+  {
+    "project": "urllib3",
+    "version": "2.8.1",
+    "filename": "urllib3-2.8.1-py3-none-any.whl",
+    "metadata_url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl.metadata",
+    "metadata_sha256": "8d8b17e8dc39bab931424002d4d59ebdb82dd623f177a5971710c911baa90e6d",
+    "wheel_sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "brotli>=1.2.0; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+      "brotlicffi>=1.2.1.0; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+      "h2<5,>=4; extra == 'h2'",
+      "pysocks!=1.5.7,<2.0,>=1.5.6; extra == 'socks'",
+      "backports-zstd>=1.0.0; (python_version < '3.14') and extra == 'zstd'"
+    ],
+    "provides_extra": [
+      "brotli",
+      "h2",
+      "socks",
+      "zstd"
+    ],
+    "yanked": false,
+    "yanked_reason": null,
+    "upload_time": "2026-12-15T06:58:41.065839Z",
+    "observed_at": "2026-12-26T02:44:43+00:00"
+  },
+  {
+    "project": "idna",
+    "version": "3.21",
+    "filename": "idna-3.21-py3-none-any.whl",
+    "metadata_url": "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl.metadata",
+    "metadata_sha256": "d139d2b2726f277fe22152598eb8ff622e31d723a5afe021308d50e6cbb62647",
+    "wheel_sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "ruff >= 0.16.0 ; extra == \"all\"",
+      "mypy >= 1.11.2 ; extra == \"all\"",
+      "ty >= 0.0.37 ; extra == \"all\"",
+      "pytest >= 8.3.2 ; extra == \"all\"",
+      "hypothesis >= 6.141.1 ; extra == \"all\"",
+      "coverage >= 7.10.0 ; extra == \"all\""
+    ],
+    "provides_extra": [
+      "all"
+    ],
+    "yanked": false,
+    "yanked_reason": null,
+    "upload_time": "2026-12-04T01:41:55.252470Z",
+    "observed_at": "2026-12-26T02:44:45+00:00"
+  },
+  {
+    "project": "idna",
+    "version": "3.22",
+    "filename": "idna-3.22-py3-none-any.whl",
+    "metadata_url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl.metadata",
+    "metadata_sha256": "cd6f4b1f0b35d68da5da0e00fafbc5880c3624709bc4cf77759b34e3608e0416",
+    "wheel_sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "ruff >= 0.16.0 ; extra == \"all\"",
+      "mypy >= 1.11.2 ; extra == \"all\"",
+      "ty >= 0.0.37 ; extra == \"all\"",
+      "pytest >= 8.3.2 ; extra == \"all\"",
+      "hypothesis >= 6.141.1 ; extra == \"all\"",
+      "coverage >= 7.10.0 ; extra == \"all\""
+    ],
+    "provides_extra": [
+      "all"
+    ],
+    "yanked": false,
+    "yanked_reason": null,
+    "upload_time": "2026-12-10T23:00:31.536272Z",
+    "observed_at": "2026-12-26T02:44:45+00:00"
+  },
+  {
+    "project": "charset-normalizer",
+    "version": "3.5.3",
+    "filename": "charset_normalizer-3.5.3-py3-none-any.whl",
+    "metadata_url": "https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl.metadata",
+    "metadata_sha256": "e2670ffc491022ebfae4daab957be0b54fdde29dabbdfea1e104c58d664f98e3",
+    "wheel_sha256": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132",
+    "requires_python": ">=3.7",
+    "requires_dist": [],
+    "provides_extra": [
+      "unicode-backport"
+    ],
+    "yanked": false,
+    "yanked_reason": null,
+    "upload_time": "2026-11-23T02:46:50.665325Z",
+    "observed_at": "2026-12-26T02:44:47+00:00"
+  },
+  {
+    "project": "certifi",
+    "version": "2026.11.20",
+    "filename": "certifi-2026.11.20-py3-none-any.whl",
+    "metadata_url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl.metadata",
+    "metadata_sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553",
+    "wheel_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "requires_python": ">=3.7",
+    "requires_dist": [],
+    "provides_extra": [],
+    "yanked": false,
+    "yanked_reason": null,
+    "upload_time": "2026-11-20T23:37:48.117638Z",
+    "observed_at": "2026-12-26T02:44:51+00:00"
+  },
+  {
+    "project": "httpx",
+    "version": "0.29.0",
+    "filename": "httpx-0.29.0-py3-none-any.whl",
+    "metadata_url": "https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl.metadata",
+    "metadata_sha256": "913e53018d89da3a9fd45ff4184940fc975902054997cc11768c2cb23f6da783",
+    "wheel_sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "anyio",
+      "certifi",
+      "httpcore==1.*",
+      "idna",
+      "brotli; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+      "brotlicffi; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+      "click==8.*; extra == 'cli'",
+      "pygments==2.*; extra == 'cli'",
+      "rich<15,>=10; extra == 'cli'",
+      "h2<5,>=3; extra == 'http2'",
+      "socksio==1.*; extra == 'socks'",
+      "zstandard>=0.18.0; extra == 'zstd'"
+    ],
+    "provides_extra": [
+      "brotli",
+      "cli",
+      "http2",
+      "socks",
+      "zstd"
+    ],
+    "yanked": false,
+    "yanked_reason": null,
+    "upload_time": "2026-11-26T15:58:35.703131Z",
+    "observed_at": "2026-12-26T02:44:53+00:00"
+  },
+  {
+    "project": "anyio",
+    "version": "4.16.0",
+    "filename": "anyio-4.16.0-py3-none-any.whl",
+    "metadata_url": "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl.metadata",
+    "metadata_sha256": "b184ac9cd097e2bb7f90d42799346cc91c276095d000d95d7f7ddd407d0c887e",
+    "wheel_sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+      "idna>=2.8",
+      "typing_extensions>=4.16.0; python_version < \"3.15\"",
+      "trio>=0.32.0; extra == \"trio\""
+    ],
+    "provides_extra": [
+      "trio"
+    ],
+    "yanked": false,
+    "yanked_reason": null,
+    "upload_time": "2026-11-01T11:20:05.590351Z",
+    "observed_at": "2026-12-26T02:44:56+00:00"
+  },
+  {
+    "project": "exceptiongroup",
+    "version": "1.3.2",
+    "filename": "exceptiongroup-1.3.2-py3-none-any.whl",
+    "metadata_url": "https://files.pythonhosted.org/packages/a0/7d/0fb19ccdf794c448141461180d5992c50402f69f8515a801bfac7ad65f45/exceptiongroup-1.3.2-py3-none-any.whl.metadata",
+    "metadata_sha256": "25106cefc07774b3602c739d9fa30bf669d8f961f0c9755548e94bbedf701f5d",
+    "wheel_sha256": "41c6a70dfec22050d3d8b43386b059a4dc0bca3f3d40a40971cb206fff1785af",
+    "requires_python": ">=3.7",
+    "requires_dist": [
+      "typing-extensions >= 4.6.0; python_version < '3.13'",
+      "pytest >= 6 ; extra == \"test\""
+    ],
+    "provides_extra": [
+      "test"
+    ],
+    "yanked": false,
+    "yanked_reason": null,
+    "upload_time": "2026-11-19T22:10:15.746145Z",
+    "observed_at": "2026-12-26T02:45:03+00:00"
+  }
+]

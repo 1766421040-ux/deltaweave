@@ -1,0 +1,20 @@
+{
+  "source": {
+    "docs/index-delta-protocol.md": "a1b112d66c10784ac253fa71e374c79d36f3a908f4d9a5ae7c07fdf17ccd9275",
+    "scripts/index_evidence.py": "89d8f8656759ed4eb76cec0b36a80480be4501bfae75eb8c2dc3e72221c12f01",
+    "scripts/benchmark_index_delta.py": "1b0cc13f45114d743d4b4314eee9e71e2340bc51a9ba4e152e50bfdb21986e2a",
+    "scripts/benchmark_domain.py": "72b9739e38aaee36140ef50f65655865b5980d93900b519ac10ce9ad75be87e9",
+    "src/deltaweave/domain.py": "9277c0ef43383cd3b0b1c12b99264f7e9e34315eee0cd7ae784239a6a7aa82b0",
+    "src/deltaweave/oracle.py": "87a50665b8bb2ce941b17490f4496a020245a60ab205e9cc9998e46d0d04aa04",
+    "src/deltaweave/store.py": "8edc01ae86f4735022018c1850f026fc90bce7df9ba401ca98f6738f116e0994",
+    "src/deltaweave/engine.py": "adad4b58f9fddcc5a2b1f554ba51f3abe8ae60847b650ada2f34b53fe76f154d",
+    "data/public/pypi-catalog.json": "968841203b47931ce00871fa5cb0258194fd1ac8a90544a060a68103d3ea66d1"
+  },
+  "evidence": {
+    "before.tsv": "0b8719deb5f9e0722ffe19aa82636f2ce032dbe0b0e46a8bbe39bdb350d99296",
+    "after.tsv": "6c077d41f4d9f8f0e77868f6500ed1f859d05247839020f52ebe213022efbd1f",
+    "observations.json": "e8c27495f6bc8f5fc9ca2e73546956f85730ecabfb1983eb2fe0e8fae66b0268",
+    "selected.json": "f2763c9aaa97c65ae25af1f3eefa4739edacd81d3701c9c83631d8fc6bf0f4a1",
+    "report.json": "e887619371075f9efe95fcd9eff2d0a0fac0f7199c1fe3f4421824055a68c23b"
+  }
+}
