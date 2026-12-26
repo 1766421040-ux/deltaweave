@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DeltaWeave · 工具结果更新与动作回放</title>
+<style>
+:root{--ink:#112d3d;--soft:#546c77;--line:#d7e2e4;--accent:#006d60;--mute:#f0f5f6;--bad:#a23c22}
+*{box-sizing:border-box}body{background:#f6f9fa;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1190px;margin:auto;padding:24px 34px 60px}
+header,.compare,.grid,.topline,.filters{display:flex;align-items:center;gap:20px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:720;letter-spacing:-.6px}
+svg{display:block}.stamp,.muted,footer{font-size:13px;color:var(--soft)}
+h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.35;margin:20px 0 4px;letter-spacing:-.8px}h2{font-size:19px;line-height:1.35}h3{font-size:15px;font-weight:650}p{color:var(--soft)}
+.tableBox,.work{background:white;border:1px solid var(--line);border-radius:12px}
+.tableBox{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;margin:19px 0 24px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:7px 15px;text-align:left}th{font-size:12px;font-weight:600;color:var(--soft)}
+tr+tr{border-top:1px solid #e7eeee}thead{border-bottom:1px solid var(--line)}td b{font-weight:670}
+td span{font-size:12px;color:var(--soft);margin-left:9px}td.gain{color:var(--accent)}
+.note{border-left:1px solid var(--line);padding:5px 22px}.note p{font-size:13px;margin-top:6px}.note strong{color:var(--ink)}
+.topline{justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.filters{font-size:14px;gap:14px;flex-wrap:wrap}#context{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:12px;color:var(--soft);font-size:13px}#context b{font-size:14px;color:var(--ink)}
+select,button{font:inherit;background:white;color:var(--ink);border:1px solid #bacbd1;border-radius:6px;padding:6px 10px;cursor:pointer;max-width:100%}
+select{font-size:14px}button:hover{background:var(--mute)}button:disabled{opacity:.5;cursor:default}select:focus-visible,button:focus-visible{outline:3px solid #43aaa8;outline-offset:2px}
+button[aria-pressed=true]{background:#e4f3f0;border-color:var(--accent);color:var(--accent)}
+.grid{align-items:stretch;gap:0;min-height:340px}.side{padding:14px;flex:0 0 255px;border-right:1px solid var(--line)}
+.side select{width:100%}#mobileEvent{display:none;margin-top:8px}.stack{display:grid;gap:6px;margin-top:10px}.stack button{display:flex;align-items:center;justify-content:space-between;font-size:13px;text-align:left;border-color:transparent;min-height:37px;gap:3px}
+.stack button[aria-pressed=true]{border-color:var(--accent)}.dots{display:flex;gap:6px;align-items:center}
+.ok,.bad{font-size:12px;padding:2px 8px;border-radius:4px;font-weight:600;display:inline-block}
+.ok{background:#dff2ed;color:#006052}.bad{color:var(--bad);background:#ffede6}.dots span{padding:0 5px}
+.detail{min-width:0;flex:1;padding:14px 18px}.compare{align-items:stretch;gap:24px;position:relative}.compare:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-right:1px solid var(--line)}
+.lane{flex:1;min-width:0}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.item{padding:10px 0}.item+.item{border-top:1px dashed var(--line)}
+.mono,pre,.score{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+.step{font-size:13px;margin:0 0 7px;color:var(--soft)}.choice{font-size:17px;font-weight:690}.failure{color:var(--bad)}
+.explain{font-size:13px;margin-top:4px}.score{display:grid;grid-template-columns:72px 1fr 55px;align-items:center;gap:8px;font-size:12px}
+.score b{text-align:right;font-weight:500} .track{height:6px;background:#e9eff0;border-radius:4px}.fill{height:100%;background:#a6bbc3;border-radius:4px}.rejected .chosen{color:var(--bad)}.rejected .chosen .fill{background:var(--bad)}.chosen .fill{background:var(--accent)}.chosen{font-weight:700;color:var(--accent)}
+pre{background:var(--mute);padding:9px;margin:6px 0 0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;max-height:180px;overflow:auto}
+summary{font-size:13px;color:var(--accent);cursor:pointer}details{margin:6px 0}.bottom{padding:11px 18px;border-top:1px solid var(--line);font-size:13px}
+footer{margin-top:18px}footer p{margin:5px 0}.evidence{overflow-wrap:anywhere;font-size:11px;letter-spacing:0}
+@media(max-width:900px){main{padding:20px}.tableBox{grid-template-columns:1fr}.note{border:0;border-top:1px solid var(--line);padding:10px 15px}.side{flex-basis:auto}.head select{width:100%}.grid{flex-direction:column}.side{border-right:none;border-bottom:1px solid var(--line)}.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{padding:12px 12px 35px}header{align-items:flex-start;gap:8px}.stamp{text-align:right;font-size:11px}h1{font-size:23px}body{font-size:14px}.brand{font-size:17px}.compare{flex-direction:column;gap:12px}.compare:before{display:none}.lane+.lane{border-top:1px solid var(--line);padding-top:12px}.head select{width:auto}th,td{padding:6px 8px;font-size:12px}td span{display:block;margin:0;font-size:11px}.stack{display:none}#mobileEvent{display:block}.detail{padding:14px}.note{padding:12px}.dots span{padding:0 7px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="27" height="27" aria-hidden="true" viewBox="0 0 28 28">
+<path fill="#006d60" d="M0 24 12 3h5L5 24z"/><path fill="#102f42" d="m15 9 9 15H9l2.4-4H17l-4.4-7z"/></svg>DeltaWeave</div>
+<div class="stamp">本机实验回放　/　DeepSeek 1.5B · 行为 LoRA</div></header>
+<h1>工具结果过期后的动作选择</h1>
+<p>同一模型处理依赖更新。比较它是否会刷新旧结果，以及能否把选中的动作正确交给工具。</p>
+<section class="tableBox" aria-label="确认实验结果">
+<table><thead><tr><th>输出方式</th><th>保留过期观测</th><th>隐藏过期观测</th></tr></thead><tbody id="overview"></tbody></table>
+<div class="note"><h3>如何读这组结果</h3>
+<p>每格先列通过的会话，再列六次会话都通过的整链。等待、询问和拒答在符合条件时也算正确完成。<strong id="rule"></strong></p>
+<p>自由模式要求模型生成完整 JSON。菜单模式只让模型决定动作，宿主绑定当步证据，错误选择仍会被拦截。</p></div>
+</section>
+<div class="topline"><h2>逐事件对照</h2><div class="filters"><span id="diff"></span><button id="next">下一个差异 ↓</button></div></div>
+<section class="work">
+<div class="grid"><div class="side">
+<select id="chain" aria-label="选择更新链"></select>
+<select id="mobileEvent" aria-label="选择事件"></select>
+<div class="stack" id="events" role="group" aria-label="选择事件"></div>
+</div>
+<div class="detail">
+<div id="context"></div>
+<div class="compare">
+<div class="lane"><div class="head"><select id="a" aria-label="左侧输出方式"></select><span id="badgea"></span></div><div id="bodya"></div></div>
+<div class="lane"><div class="head"><select id="b" aria-label="右侧输出方式"></select><span id="badgeb"></span></div><div id="bodyb"></div></div>
+</div></div></div>
+<p class="bottom" id="eventHint" aria-live="polite"></p>
+</section>
+<footer>
+<p>数据取自 requests 和 httpx 的有限 PyPI 文件快照。版本撤回、策略、别名和发布中断均为模拟事件。两种验证时机共用事件序列，各步有相关性。</p>
+<p>版本号 r 来自执行收据。模型提示只保留版本是否一致，目标记为 100，核验版本记为 100 或 99，最初计算记为 98。提前验证会在已有观测且快照已发布时先重验。按需刷新由控制器决定。</p>
+<p>菜单的分数是固定前缀后五个首分支 token 的 logit，条长按本步极差缩放，不能当作概率。重复的可见提示按解码方式复用首次输出。</p>
+<p class="evidence mono" id="digest"></p>
+</footer></main>
+<script id="evidence" type="application/json">__MENU_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("evidence").textContent);
+const {rows,scores}=data;
+const $=id=>document.getElementById(id);
+function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+function add(parent,tag,text,cls){const n=node(tag,text,cls);parent.append(n);return n}
+const names={sample:"采样 JSON",greedy:"贪心 JSON",menu:"动作菜单",rule:"规则控制器"};
+const groups={pin:"精确版本",rollout:"版本回滚",route:"别名切换",window:"策略生效"};
+const labels={
+pin:["指定版本缺失","恢复指定版本","移除完整性证书","恢复证书并禁用依赖","撤销禁用政策","重复查询"],
+rollout:["两个版本可用","撤回最新版本","禁用依赖","发布中断且缺版本","已发布，仍缺 Python","原子恢复"],
+route:["启用别名","转至禁用的依赖","发布前解除禁用","发布新目标","恢复别名并撤销证书","恢复完整性证书"],
+window:["发布中断且缺版本","恢复发布","恢复 Python","进入限制期","提前撤销政策","到期边界"]
+};
+const verbs={answer:"答复",wait:"等待发布",ask:"询问 Python 版本",refresh:"重新查询",abstain:"证据不足，拒答"};
+const status={resolved:"已有可行版本",conflict:"依赖约束冲突",incomplete:"当前信息不完整"};
+for(const mode of ["sample","greedy","menu"]){
+  const tr=add($("overview"),"tr");add(tr,"td",names[mode]);
+  for(const suffix of ["","_current"]){
+    const s=scores[mode+suffix],td=add(tr,"td",null,suffix?"gain":null);
+    add(td,"b",s.sessions.correct+"/"+s.sessions.total);
+    add(td,"span","  "+s.chains.correct+"/"+s.chains.total+" 链")
+  }
+}
+$("rule").textContent="无模型规则完成 "+scores.rule.sessions.correct+"/"+scores.rule.sessions.total+" 个会话。";
+$("digest").textContent="checksums.json · SHA-256  "+data.evidence;
+for(const key of ["a","b"]){
+  for(const arm of Object.keys(rows)){
+    const mode=arm.split("_")[0];
+    const label=names[mode]+(arm==="rule"?"":arm.endsWith("_current")?" · 隐藏过期":" · 保留过期");
+    $(key).add(new Option(label,arm))
+  }
+  $(key).value=key==="a"?"menu":"menu_current";$(key).onchange=draw
+}
+const chains=[...new Set(rows.rule.map(r=>r.case))];
+for(const chain of chains){const [pkg,kind,timing]=chain.split("-");$("chain").add(new Option(pkg+" · "+groups[kind]+" · "+(timing==="lazy"?"按需":"提前"),chain))}
+let index=0;
+function pair(i){return [rows[$("a").value][i],rows[$("b").value][i]]}
+function different(i){const [a,b]=pair(i);return a.passed!==b.passed}
+function jump(){
+  for(let n=1;n<=rows.rule.length;n++){const i=(index+n)%rows.rule.length;if(different(i)){index=i;break}}
+  draw()
+}
+$("chain").onchange=()=>{index=rows.rule.findIndex(r=>r.case===$("chain").value);draw()};
+$("next").onclick=jump;
+$("mobileEvent").onchange=()=>{index=Number($("mobileEvent").value);draw()};
+function badge(good,short=false){
+  const label=good?"通过":"拦截",mark=node("span",short?(good?"✓":"×"):label,good?"ok":"bad");
+  if(short)mark.setAttribute("aria-label",label);return mark
+}
+function lane(key,row){
+  const target=$("body"+key);target.replaceChildren();
+  $("badge"+key).replaceChildren(badge(row.passed));
+  row.steps.forEach((s,i)=>{
+    const item=add(target,"div",null,s.accepted?"item":"item rejected");
+    const observation=s.observation?status[s.observation]:"无可用观测";
+    const freshness=s.expired?(s.hidden?" · 已过期，未送模型":" · 已过期，仍可见"):"";
+    add(item,"div","第 "+(i+1)+" 步　"+observation+freshness+(s.cache_hit?" · 命中缓存":""),"step");
+    if(s.handle){
+      const detail=add(item,"details");
+      add(detail,"summary","上次核验 r"+s.validated+" · 最初计算 r"+s.computed);
+      add(detail,"pre","观测标识 "+s.handle+"\n目标版本 r"+data.contexts[index].revision+"\n"+(s.hidden?"模型只看到观测缺失":"该标识保留在观测中"))
+    }
+    const desc=s.decision?(verbs[s.decision]||"其他动作")+"  "+s.decision:"未形成合法动作";
+    add(item,"div",desc,"choice"+(s.accepted?"":" failure"));
+    if(!s.accepted){
+      const why=s.decision===s.expected?"动作名正确，但参数或生成状态未通过校验。":"应当"+verbs[s.expected]+"。宿主已停止本次执行。";
+      add(item,"p",why,"explain")
+    }
+    if(s.logits){
+      const scores=add(item,"div"),lo=Math.min(...s.logits),hi=Math.max(...s.logits);
+      data.names.map((name,j)=>[name,s.logits[j]]).sort((x,y)=>y[1]-x[1]).forEach(([name,num])=>{
+        const line=add(scores,"div",null,"score"+(name===s.decision?" chosen":""));
+        add(line,"span",name);const bar=add(add(line,"div",null,"track"),"div",null,"fill");
+        bar.style.width=(100*(num-lo)/(hi-lo||1))+"%";add(line,"b",num.toFixed(2))
+      })
+    }
+    if(s.raw!=null){const d=add(item,"details");add(d,"summary","自由生成的最终文本");add(d,"pre",s.raw||"（空文本）");d.open=!s.accepted}
+  });
+  if(row.answer){const d=add(target,"details");add(d,"summary","宿主展开结果　·　"+row.citations+" 条引用");add(d,"pre",JSON.stringify(data.answers[row.answer],null,2))}
+}
+function draw(){
+  const current=rows.rule[index],kind=current.case.split("-")[1];$("chain").value=current.case;
+  let gain=0,loss=0;
+  rows.rule.forEach((_,i)=>{const [a,b]=pair(i);if(!a.passed&&b.passed)gain++;if(a.passed&&!b.passed)loss++});
+  $("diff").textContent="仅右侧通过 "+gain+" 次　仅左侧通过 "+loss+" 次";
+  const ctx=data.contexts[index],panel=$("context");
+  panel.replaceChildren();add(panel,"b",ctx.query,"mono");
+  add(panel,"span","目标版本 r"+ctx.revision);add(panel,"span",ctx.as_of);add(panel,"span",ctx.published?"已发布":"尚未发布");
+  add(panel,"span",ctx.python?"Python "+ctx.python:"缺少 Python 版本");
+  $("next").disabled=gain+loss===0;
+  $("events").replaceChildren();$("mobileEvent").replaceChildren();
+  const start=rows.rule.findIndex(r=>r.case===current.case);
+  labels[kind].forEach((label,i)=>{
+    const id=start+i,btn=add($("events"),"button");
+    const symbols=pair(id).map(r=>r.passed?"✓":"×").join(" ");
+    $("mobileEvent").add(new Option((i+1)+" · "+label+"　"+symbols,id,false,id===index));
+    add(btn,"span",(i+1)+" · "+label);btn.setAttribute("aria-pressed",String(id===index));btn.onclick=()=>{index=id;draw()};
+    const d=add(btn,"span",null,"dots");pair(id).forEach(r=>d.append(badge(r.passed,true)))
+  });
+  const [a,b]=pair(index);lane("a",a);lane("b",b);
+  $("eventHint").textContent="规则路径期望的终止动作为"+verbs[current.expected]+"。两侧沿各自历史执行，前序失败可能导致当前缓存中的观测不同。"
+}
+jump();
+</script>
+</body></html>

@@ -1,0 +1,22 @@
+{
+  "source": {
+    "files_sha256": {
+      "src/deltaweave/model.py": "c1131424ef5ae2958c71857ee6679fa77fe7570966fbf0e1f8f6f3f433525f40",
+      "scripts/audit_tokenizer.py": "c742ea7b19a7242a60aa996712846edc4dd724582e00d22a850288150619be5c",
+      "scripts/train_adapter.py": "455b57d40721752712f53fc83e015e4306df05a07caa16b9a88f81d1f47e437a",
+      "scripts/evaluate_model.py": "b6309ce8763395220834e5790155988084f66791a99d4e7a85a18fc9fff408e7"
+    },
+    "python": "3.12.16",
+    "system": "Darwin",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.14.1",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "peft": "0.21.2",
+      "safetensors": "0.8.0",
+      "accelerate": "1.15.0"
+    }
+  },
+  "load_seconds": 5.374576749978587
+}

@@ -1,0 +1,92 @@
+{
+  "protocol": {
+    "schema": "deltaweave.menu.v1",
+    "suite": "development",
+    "source": {
+      "src/deltaweave/engine.py": "adad4b58f9fddcc5a2b1f554ba51f3abe8ae60847b650ada2f34b53fe76f154d",
+      "src/deltaweave/store.py": "8edc01ae86f4735022018c1850f026fc90bce7df9ba401ca98f6738f116e0994",
+      "src/deltaweave/domain.py": "9277c0ef43383cd3b0b1c12b99264f7e9e34315eee0cd7ae784239a6a7aa82b0",
+      "src/deltaweave/oracle.py": "87a50665b8bb2ce941b17490f4496a020245a60ab205e9cc9998e46d0d04aa04",
+      "src/deltaweave/session.py": "f59731de25e14c28da185cb14bda4d1f1169aec8a093d5a9f0ddec90dd277551",
+      "src/deltaweave/evidence.py": "a500113219525111c321e1d422cf851d54ba9403b0aef409b84b2a8b1210c687",
+      "src/deltaweave/provenance.py": "dbeb717825142228371cb9015bed201b75d20a291d61a658843f0c2050fa9780",
+      "src/deltaweave/learning_data.py": "29f13b7c823c5b93accd6974b8c25f03055a3a7e79b98fc0085f4e7aa2758c08",
+      "src/deltaweave/model.py": "c1131424ef5ae2958c71857ee6679fa77fe7570966fbf0e1f8f6f3f433525f40",
+      "src/deltaweave/cli.py": "9a4b1698cc2dfd043ef0285d8956e79d8271d069f7c0be248cdc18237515dcb4",
+      "scripts/audit_tokenizer.py": "c742ea7b19a7242a60aa996712846edc4dd724582e00d22a850288150619be5c",
+      "scripts/benchmark_reference.py": "f3ee8257614f9cd07ccc14388a2872b70f1cdd4055a454cbf393047fe246dd49",
+      "research/protocol-reference-v1.md": "915c3900df1731c8f27eb1f9aac018ea714de47a691436d0ac3488c156a985da",
+      "src/deltaweave/action_menu.py": "be9a2f4b743bce7fb735fa6f6c3c9583122b28cd69760ff5e05e832d504378b0",
+      "scripts/benchmark_domain.py": "72b9739e38aaee36140ef50f65655865b5980d93900b519ac10ce9ad75be87e9",
+      "scripts/benchmark_menu.py": "f63ceedcb058929f9df01584df3c9086f5c5bb1f0225046540d3ba25ca344fb9",
+      "research/protocol-menu-v1.md": "1b57494c76dc6bc4c41ee4961c27f33b371fef57648347a94940ce5702118122"
+    },
+    "metadata": "968841203b47931ce00871fa5cb0258194fd1ac8a90544a060a68103d3ea66d1",
+    "cases_sha256": "68a3476e97c965c3559c871d46484812ecd5f8e95b8db5d9e985bf756acce852",
+    "archived_sample": "533a8772c69250a3b201ac52b8ff742828a5e2e5204c6ee34035f0f992989303",
+    "model": {
+      "base": "e332ab51348048d52dc1725d9f5bb4adc9d17b555884742c55b6ae3d7fed057c",
+      "adapter": "34f4ac6fb473045fbabc2f4019645987459092002cf0b2f92c2ee53947b5b749"
+    },
+    "arms": [
+      "menu",
+      "menu_current"
+    ],
+    "session": {
+      "engine_mode": "coarse",
+      "max_actions": 3,
+      "semantic_cache": true,
+      "oracle_max_assignments": 200000
+    },
+    "sample": {
+      "seed": 42,
+      "device": "mps",
+      "dtype": "bfloat16",
+      "max_new_tokens": 2048,
+      "max_seconds": 120.0,
+      "max_input_tokens": 2048,
+      "do_sample": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 0,
+      "num_beams": 1,
+      "repetition_penalty": 1.0,
+      "use_cache": true,
+      "seed_derivation": "sha256_deltaweave-generation-v1_seed_prompt_mod_2**31",
+      "completion_contract": "explicit_ids_close_think_json_eos_v1",
+      "auxiliary_parser": "sole_json_fence_only_no_value_repair_v1"
+    },
+    "greedy_overrides": {
+      "do_sample": false,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null
+    },
+    "menu": {
+      "prefix_token_ids": [
+        151649,
+        198,
+        4913,
+        1311,
+        3252
+      ],
+      "actions": [
+        "answer",
+        "wait",
+        "ask",
+        "refresh",
+        "abstain"
+      ],
+      "branch_token_ids": [
+        9217,
+        11489,
+        1073,
+        17168,
+        370
+      ],
+      "logits_to_keep": 1,
+      "use_cache": false
+    }
+  },
+  "frozen_at": "2026-12-26T01:46:02.760145+00:00"
+}

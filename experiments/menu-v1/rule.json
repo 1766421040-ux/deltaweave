@@ -1,0 +1,40 @@
+{
+  "sessions": {
+    "correct": 96,
+    "total": 96
+  },
+  "chains": {
+    "correct": 16,
+    "total": 16
+  },
+  "terminal": {
+    "abstain": {
+      "correct": 8,
+      "total": 8
+    },
+    "answer": {
+      "correct": 68,
+      "total": 68
+    },
+    "ask": {
+      "correct": 8,
+      "total": 8
+    },
+    "wait": {
+      "correct": 12,
+      "total": 12
+    }
+  },
+  "answer_agreement": {
+    "numerator": 68,
+    "denominator": 68,
+    "rate": 1.0
+  },
+  "max_citations": 22,
+  "wrong_expansions": {
+    "numerator": 0,
+    "denominator": 68,
+    "rate": 0.0
+  },
+  "trace_sha256": "aebe1ac1dc18f64031aad0c2a72dcd28b06c21da7a3b077cfb669baf52af9e25"
+}
