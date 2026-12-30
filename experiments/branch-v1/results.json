@@ -1,0 +1,5102 @@
+{
+  "protocol": "deltaweave.branch.v1",
+  "differential": {
+    "chains": 74,
+    "snapshots": 157,
+    "status": {
+      "resolved": 122,
+      "incomplete": 6,
+      "conflict": 29
+    },
+    "answers_sha256": "d2aa431a50cf68ff4fcba4fc3b50f1e4b8c12202bed5a33d20b823ba7e1ee18b",
+    "tiny_evictions": 214
+  },
+  "counterexamples": [
+    {
+      "name": "discard",
+      "args": {
+        "requirements": [
+          "a==1"
+        ],
+        "environment": "benchmark",
+        "as_of": "2026-10-28",
+        "max_states": 2
+      },
+      "cold": {
+        "citations": [
+          "projects:a",
+          "releases:a-1",
+          "releases:a-2"
+        ],
+        "constraints": [],
+        "issues": [
+          "search budget exhausted"
+        ],
+        "scope": "Selected finite release universe; declared constraints only, not runtime compatibility or all PyPI.",
+        "selection": {},
+        "status": "incomplete"
+      },
+      "counts": {
+        "calls": 1,
+        "states": 3,
+        "visits": 2,
+        "early_rejections": 1,
+        "expanded": 1,
+        "hits": 0,
+        "rejected_hits": 0,
+        "read_checks": 0,
+        "invalidations": 0,
+        "evictions": 0,
+        "entries": 1
+      },
+      "wrong": {
+        "citations": [
+          "environment:python_full_version",
+          "projects:a",
+          "releases:a-1",
+          "releases:a-2"
+        ],
+        "issues": [],
+        "states": 2,
+        "status": "resolved"
+      }
+    },
+    {
+      "name": "intersection",
+      "args": {
+        "requirements": [
+          "a"
+        ],
+        "environment": "benchmark",
+        "as_of": "2026-10-28"
+      },
+      "cold": {
+        "citations": [
+          "environment:python_full_version",
+          "projects:a",
+          "projects:b",
+          "projects:d",
+          "projects:z",
+          "releases:a-1",
+          "releases:b-1",
+          "releases:d-1",
+          "releases:z-1"
+        ],
+        "constraints": [],
+        "issues": [
+          "missing dependency metadata: b"
+        ],
+        "scope": "Selected finite release universe; declared constraints only, not runtime compatibility or all PyPI.",
+        "selection": {},
+        "status": "incomplete"
+      },
+      "counts": {
+        "calls": 1,
+        "states": 5,
+        "visits": 5,
+        "early_rejections": 0,
+        "expanded": 5,
+        "hits": 0,
+        "rejected_hits": 0,
+        "read_checks": 0,
+        "invalidations": 0,
+        "evictions": 0,
+        "entries": 4
+      },
+      "wrong": {
+        "citations": [
+          "environment:python_full_version",
+          "projects:a",
+          "projects:b",
+          "projects:d",
+          "projects:z",
+          "releases:a-1",
+          "releases:b-1",
+          "releases:d-1",
+          "releases:z-1"
+        ],
+        "issues": [
+          "version constraints disagree: b"
+        ],
+        "states": 5,
+        "status": "conflict"
+      }
+    }
+  ],
+  "traces": [
+    {
+      "stage": "before",
+      "root": "httpx",
+      "citations": [
+        "environment:benchmark:platform_python_implementation",
+        "environment:benchmark:platform_system",
+        "environment:benchmark:python_full_version",
+        "environment:benchmark:python_version",
+        "projects:anyio",
+        "projects:certifi",
+        "projects:h11",
+        "projects:httpcore",
+        "projects:httpx",
+        "projects:idna",
+        "projects:sniffio",
+        "projects:typing-extensions",
+        "releases:anyio==3.7.1",
+        "releases:anyio==4.4.0",
+        "releases:anyio==4.9.0",
+        "releases:certifi==2023.7.22",
+        "releases:certifi==2024.8.30",
+        "releases:certifi==2025.1.31",
+        "releases:h11==0.14.0",
+        "releases:h11==0.16.0",
+        "releases:httpcore==0.17.3",
+        "releases:httpcore==1.0.5",
+        "releases:httpcore==1.0.9",
+        "releases:httpx==0.24.1",
+        "releases:httpx==0.27.2",
+        "releases:httpx==0.28.1",
+        "releases:idna==3.10",
+        "releases:idna==3.4",
+        "releases:idna==3.7",
+        "releases:sniffio==1.3.0",
+        "releases:sniffio==1.3.1",
+        "releases:typing-extensions==4.12.2",
+        "releases:typing-extensions==4.14.0",
+        "releases:typing-extensions==4.8.0"
+      ],
+      "filtered_same_citations": true,
+      "filtered_states": 9,
+      "selection": {
+        "anyio": "4.9.0",
+        "certifi": "2025.1.31",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "idna": "3.10",
+        "sniffio": "1.3.1",
+        "typing-extensions": "4.14.0"
+      },
+      "states": 9,
+      "steps": [
+        {
+          "depth": 0,
+          "project": null,
+          "version": null,
+          "next": "httpx",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 1,
+          "project": "httpx",
+          "version": "0.28.1",
+          "next": "anyio",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 2,
+          "project": "anyio",
+          "version": "4.9.0",
+          "next": "certifi",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2025.1.31",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "sniffio",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "sniffio",
+          "version": "1.3.1",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 8,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "next": null,
+          "result": "resolved",
+          "action": "expanded"
+        }
+      ],
+      "budgets": [
+        {
+          "limit": 1,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 4
+        },
+        {
+          "limit": 2,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 10
+        },
+        {
+          "limit": 8,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 34
+        },
+        {
+          "limit": 9,
+          "status": "resolved",
+          "issues": [],
+          "citations": 34
+        }
+      ],
+      "conflict_paths": {
+        "count": 0,
+        "groups": {
+          "certifi": [],
+          "httpcore_h11": [],
+          "idna": [],
+          "typing_extensions": []
+        }
+      }
+    },
+    {
+      "stage": "before",
+      "root": "httpx==0.28.1",
+      "citations": [
+        "environment:benchmark:platform_python_implementation",
+        "environment:benchmark:platform_system",
+        "environment:benchmark:python_full_version",
+        "environment:benchmark:python_version",
+        "projects:anyio",
+        "projects:certifi",
+        "projects:h11",
+        "projects:httpcore",
+        "projects:httpx",
+        "projects:idna",
+        "projects:sniffio",
+        "projects:typing-extensions",
+        "releases:anyio==3.7.1",
+        "releases:anyio==4.4.0",
+        "releases:anyio==4.9.0",
+        "releases:certifi==2023.7.22",
+        "releases:certifi==2024.8.30",
+        "releases:certifi==2025.1.31",
+        "releases:h11==0.14.0",
+        "releases:h11==0.16.0",
+        "releases:httpcore==0.17.3",
+        "releases:httpcore==1.0.5",
+        "releases:httpcore==1.0.9",
+        "releases:httpx==0.24.1",
+        "releases:httpx==0.27.2",
+        "releases:httpx==0.28.1",
+        "releases:idna==3.10",
+        "releases:idna==3.4",
+        "releases:idna==3.7",
+        "releases:sniffio==1.3.0",
+        "releases:sniffio==1.3.1",
+        "releases:typing-extensions==4.12.2",
+        "releases:typing-extensions==4.14.0",
+        "releases:typing-extensions==4.8.0"
+      ],
+      "filtered_same_citations": true,
+      "filtered_states": 9,
+      "selection": {
+        "anyio": "4.9.0",
+        "certifi": "2025.1.31",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "idna": "3.10",
+        "sniffio": "1.3.1",
+        "typing-extensions": "4.14.0"
+      },
+      "states": 9,
+      "steps": [
+        {
+          "depth": 0,
+          "project": null,
+          "version": null,
+          "next": "httpx",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 1,
+          "project": "httpx",
+          "version": "0.28.1",
+          "next": "anyio",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 2,
+          "project": "anyio",
+          "version": "4.9.0",
+          "next": "certifi",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2025.1.31",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "sniffio",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "sniffio",
+          "version": "1.3.1",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 8,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "next": null,
+          "result": "resolved",
+          "action": "expanded"
+        }
+      ],
+      "budgets": [
+        {
+          "limit": 1,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 4
+        },
+        {
+          "limit": 2,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 10
+        },
+        {
+          "limit": 8,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 34
+        },
+        {
+          "limit": 9,
+          "status": "resolved",
+          "issues": [],
+          "citations": 34
+        }
+      ],
+      "conflict_paths": {
+        "count": 0,
+        "groups": {
+          "certifi": [],
+          "httpcore_h11": [],
+          "idna": [],
+          "typing_extensions": []
+        }
+      }
+    },
+    {
+      "stage": "after",
+      "root": "httpx",
+      "citations": [
+        "environment:benchmark:platform_python_implementation",
+        "environment:benchmark:platform_system",
+        "environment:benchmark:python_full_version",
+        "environment:benchmark:python_version",
+        "projects:anyio",
+        "projects:certifi",
+        "projects:h11",
+        "projects:httpcore",
+        "projects:httpx",
+        "projects:idna",
+        "projects:sniffio",
+        "projects:typing-extensions",
+        "releases:anyio==3.7.1",
+        "releases:anyio==4.16.0",
+        "releases:anyio==4.4.0",
+        "releases:anyio==4.9.0",
+        "releases:certifi==2023.7.22",
+        "releases:certifi==2024.8.30",
+        "releases:certifi==2025.1.31",
+        "releases:certifi==2026.11.20",
+        "releases:h11==0.14.0",
+        "releases:h11==0.16.0",
+        "releases:httpcore==0.17.3",
+        "releases:httpcore==1.0.5",
+        "releases:httpcore==1.0.9",
+        "releases:httpx==0.24.1",
+        "releases:httpx==0.27.2",
+        "releases:httpx==0.28.1",
+        "releases:httpx==0.29.0",
+        "releases:idna==3.10",
+        "releases:idna==3.21",
+        "releases:idna==3.22",
+        "releases:idna==3.4",
+        "releases:idna==3.7",
+        "releases:sniffio==1.3.0",
+        "releases:sniffio==1.3.1",
+        "releases:typing-extensions==4.12.2",
+        "releases:typing-extensions==4.14.0",
+        "releases:typing-extensions==4.8.0"
+      ],
+      "filtered_same_citations": true,
+      "filtered_states": 70,
+      "selection": {
+        "anyio": "4.9.0",
+        "certifi": "2026.11.20",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.29.0",
+        "idna": "3.22",
+        "sniffio": "1.3.1",
+        "typing-extensions": "4.14.0"
+      },
+      "states": 202,
+      "steps": [
+        {
+          "depth": 0,
+          "project": null,
+          "version": null,
+          "next": "httpx",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 1,
+          "project": "httpx",
+          "version": "0.29.0",
+          "next": "anyio",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 2,
+          "project": "anyio",
+          "version": "4.16.0",
+          "next": "certifi",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2026.11.20",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.5",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "0.17.3",
+          "result": "reject",
+          "reason": "version constraints disagree: httpcore",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2025.1.31",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.5",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "0.17.3",
+          "result": "reject",
+          "reason": "version constraints disagree: httpcore",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2024.8.30",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.5",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "0.17.3",
+          "result": "reject",
+          "reason": "version constraints disagree: httpcore",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2023.7.22",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.5",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "0.17.3",
+          "result": "reject",
+          "reason": "version constraints disagree: httpcore",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 2,
+          "project": "anyio",
+          "version": "4.9.0",
+          "next": "certifi",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2026.11.20",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "sniffio",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "sniffio",
+          "version": "1.3.1",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 8,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "next": null,
+          "result": "resolved",
+          "action": "expanded"
+        }
+      ],
+      "budgets": [
+        {
+          "limit": 1,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 5
+        },
+        {
+          "limit": 2,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 12
+        },
+        {
+          "limit": 201,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 39
+        },
+        {
+          "limit": 202,
+          "status": "resolved",
+          "issues": [],
+          "citations": 39
+        }
+      ],
+      "conflict_paths": {
+        "count": 120,
+        "groups": {
+          "certifi": [
+            "2023.7.22",
+            "2024.8.30",
+            "2025.1.31",
+            "2026.11.20"
+          ],
+          "httpcore_h11": [
+            "1.0.5 / 0.14.0",
+            "1.0.9 / 0.16.0"
+          ],
+          "idna": [
+            "3.10",
+            "3.21",
+            "3.22",
+            "3.4",
+            "3.7"
+          ],
+          "typing_extensions": [
+            "4.12.2",
+            "4.14.0",
+            "4.8.0"
+          ]
+        }
+      }
+    },
+    {
+      "stage": "after",
+      "root": "httpx==0.28.1",
+      "citations": [
+        "environment:benchmark:platform_python_implementation",
+        "environment:benchmark:platform_system",
+        "environment:benchmark:python_full_version",
+        "environment:benchmark:python_version",
+        "projects:anyio",
+        "projects:certifi",
+        "projects:h11",
+        "projects:httpcore",
+        "projects:httpx",
+        "projects:idna",
+        "projects:sniffio",
+        "projects:typing-extensions",
+        "releases:anyio==3.7.1",
+        "releases:anyio==4.16.0",
+        "releases:anyio==4.4.0",
+        "releases:anyio==4.9.0",
+        "releases:certifi==2023.7.22",
+        "releases:certifi==2024.8.30",
+        "releases:certifi==2025.1.31",
+        "releases:certifi==2026.11.20",
+        "releases:h11==0.14.0",
+        "releases:h11==0.16.0",
+        "releases:httpcore==0.17.3",
+        "releases:httpcore==1.0.5",
+        "releases:httpcore==1.0.9",
+        "releases:httpx==0.24.1",
+        "releases:httpx==0.27.2",
+        "releases:httpx==0.28.1",
+        "releases:httpx==0.29.0",
+        "releases:idna==3.10",
+        "releases:idna==3.21",
+        "releases:idna==3.22",
+        "releases:idna==3.4",
+        "releases:idna==3.7",
+        "releases:sniffio==1.3.0",
+        "releases:sniffio==1.3.1",
+        "releases:typing-extensions==4.12.2",
+        "releases:typing-extensions==4.14.0",
+        "releases:typing-extensions==4.8.0"
+      ],
+      "filtered_same_citations": true,
+      "filtered_states": 70,
+      "selection": {
+        "anyio": "4.9.0",
+        "certifi": "2026.11.20",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "idna": "3.22",
+        "sniffio": "1.3.1",
+        "typing-extensions": "4.14.0"
+      },
+      "states": 203,
+      "steps": [
+        {
+          "depth": 0,
+          "project": null,
+          "version": null,
+          "next": "httpx",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 1,
+          "project": "httpx",
+          "version": "0.29.0",
+          "result": "reject",
+          "reason": "version constraints disagree: httpx",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 1,
+          "project": "httpx",
+          "version": "0.28.1",
+          "next": "anyio",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 2,
+          "project": "anyio",
+          "version": "4.16.0",
+          "next": "certifi",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2026.11.20",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.5",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "0.17.3",
+          "result": "reject",
+          "reason": "version constraints disagree: httpcore",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2025.1.31",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.5",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "0.17.3",
+          "result": "reject",
+          "reason": "version constraints disagree: httpcore",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2024.8.30",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.5",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "0.17.3",
+          "result": "reject",
+          "reason": "version constraints disagree: httpcore",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2023.7.22",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.5",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "result": "reject",
+          "reason": "version constraints disagree: h11",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.14.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.21",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.10",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.7",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.4",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.12.2",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.8.0",
+          "result": "reject",
+          "reason": "version constraints disagree: typing-extensions",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "0.17.3",
+          "result": "reject",
+          "reason": "version constraints disagree: httpcore",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 2,
+          "project": "anyio",
+          "version": "4.9.0",
+          "next": "certifi",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2026.11.20",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "sniffio",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 7,
+          "project": "sniffio",
+          "version": "1.3.1",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "expanded"
+        },
+        {
+          "depth": 8,
+          "project": "typing-extensions",
+          "version": "4.14.0",
+          "next": null,
+          "result": "resolved",
+          "action": "expanded"
+        }
+      ],
+      "budgets": [
+        {
+          "limit": 1,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 5
+        },
+        {
+          "limit": 2,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 5
+        },
+        {
+          "limit": 202,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 39
+        },
+        {
+          "limit": 203,
+          "status": "resolved",
+          "issues": [],
+          "citations": 39
+        }
+      ],
+      "conflict_paths": {
+        "count": 120,
+        "groups": {
+          "certifi": [
+            "2023.7.22",
+            "2024.8.30",
+            "2025.1.31",
+            "2026.11.20"
+          ],
+          "httpcore_h11": [
+            "1.0.5 / 0.14.0",
+            "1.0.9 / 0.16.0"
+          ],
+          "idna": [
+            "3.10",
+            "3.21",
+            "3.22",
+            "3.4",
+            "3.7"
+          ],
+          "typing_extensions": [
+            "4.12.2",
+            "4.14.0",
+            "4.8.0"
+          ]
+        }
+      }
+    },
+    {
+      "stage": "supplement",
+      "root": "httpx",
+      "citations": [
+        "environment:benchmark:platform_python_implementation",
+        "environment:benchmark:python_full_version",
+        "environment:benchmark:python_version",
+        "projects:anyio",
+        "projects:certifi",
+        "projects:h11",
+        "projects:httpcore",
+        "projects:httpx",
+        "projects:idna",
+        "projects:typing-extensions",
+        "releases:anyio==3.7.1",
+        "releases:anyio==4.16.0",
+        "releases:anyio==4.4.0",
+        "releases:anyio==4.9.0",
+        "releases:certifi==2023.7.22",
+        "releases:certifi==2024.8.30",
+        "releases:certifi==2025.1.31",
+        "releases:certifi==2026.11.20",
+        "releases:h11==0.14.0",
+        "releases:h11==0.16.0",
+        "releases:httpcore==0.17.3",
+        "releases:httpcore==1.0.5",
+        "releases:httpcore==1.0.9",
+        "releases:httpx==0.24.1",
+        "releases:httpx==0.27.2",
+        "releases:httpx==0.28.1",
+        "releases:httpx==0.29.0",
+        "releases:idna==3.10",
+        "releases:idna==3.21",
+        "releases:idna==3.22",
+        "releases:idna==3.4",
+        "releases:idna==3.7",
+        "releases:typing-extensions==4.12.2",
+        "releases:typing-extensions==4.14.0",
+        "releases:typing-extensions==4.16.0",
+        "releases:typing-extensions==4.8.0"
+      ],
+      "filtered_same_citations": true,
+      "filtered_states": 8,
+      "selection": {
+        "anyio": "4.16.0",
+        "certifi": "2026.11.20",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.29.0",
+        "idna": "3.22",
+        "typing-extensions": "4.16.0"
+      },
+      "states": 8,
+      "steps": [
+        {
+          "depth": 0,
+          "project": null,
+          "version": null,
+          "next": "httpx",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 1,
+          "project": "httpx",
+          "version": "0.29.0",
+          "next": "anyio",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 2,
+          "project": "anyio",
+          "version": "4.16.0",
+          "next": "certifi",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2026.11.20",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.16.0",
+          "next": null,
+          "result": "resolved",
+          "action": "expanded"
+        }
+      ],
+      "budgets": [
+        {
+          "limit": 1,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 5
+        },
+        {
+          "limit": 2,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 12
+        },
+        {
+          "limit": 7,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 36
+        },
+        {
+          "limit": 8,
+          "status": "resolved",
+          "issues": [],
+          "citations": 36
+        }
+      ],
+      "conflict_paths": {
+        "count": 0,
+        "groups": {
+          "certifi": [],
+          "httpcore_h11": [],
+          "idna": [],
+          "typing_extensions": []
+        }
+      }
+    },
+    {
+      "stage": "supplement",
+      "root": "httpx==0.28.1",
+      "citations": [
+        "environment:benchmark:platform_python_implementation",
+        "environment:benchmark:python_full_version",
+        "environment:benchmark:python_version",
+        "projects:anyio",
+        "projects:certifi",
+        "projects:h11",
+        "projects:httpcore",
+        "projects:httpx",
+        "projects:idna",
+        "projects:typing-extensions",
+        "releases:anyio==3.7.1",
+        "releases:anyio==4.16.0",
+        "releases:anyio==4.4.0",
+        "releases:anyio==4.9.0",
+        "releases:certifi==2023.7.22",
+        "releases:certifi==2024.8.30",
+        "releases:certifi==2025.1.31",
+        "releases:certifi==2026.11.20",
+        "releases:h11==0.14.0",
+        "releases:h11==0.16.0",
+        "releases:httpcore==0.17.3",
+        "releases:httpcore==1.0.5",
+        "releases:httpcore==1.0.9",
+        "releases:httpx==0.24.1",
+        "releases:httpx==0.27.2",
+        "releases:httpx==0.28.1",
+        "releases:httpx==0.29.0",
+        "releases:idna==3.10",
+        "releases:idna==3.21",
+        "releases:idna==3.22",
+        "releases:idna==3.4",
+        "releases:idna==3.7",
+        "releases:typing-extensions==4.12.2",
+        "releases:typing-extensions==4.14.0",
+        "releases:typing-extensions==4.16.0",
+        "releases:typing-extensions==4.8.0"
+      ],
+      "filtered_same_citations": true,
+      "filtered_states": 8,
+      "selection": {
+        "anyio": "4.16.0",
+        "certifi": "2026.11.20",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "idna": "3.22",
+        "typing-extensions": "4.16.0"
+      },
+      "states": 9,
+      "steps": [
+        {
+          "depth": 0,
+          "project": null,
+          "version": null,
+          "next": "httpx",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 1,
+          "project": "httpx",
+          "version": "0.29.0",
+          "result": "reject",
+          "reason": "version constraints disagree: httpx",
+          "action": "early_rejections"
+        },
+        {
+          "depth": 1,
+          "project": "httpx",
+          "version": "0.28.1",
+          "next": "anyio",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 2,
+          "project": "anyio",
+          "version": "4.16.0",
+          "next": "certifi",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 3,
+          "project": "certifi",
+          "version": "2026.11.20",
+          "next": "httpcore",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 4,
+          "project": "httpcore",
+          "version": "1.0.9",
+          "next": "h11",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 5,
+          "project": "h11",
+          "version": "0.16.0",
+          "next": "idna",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 6,
+          "project": "idna",
+          "version": "3.22",
+          "next": "typing-extensions",
+          "result": "continue",
+          "action": "hits"
+        },
+        {
+          "depth": 7,
+          "project": "typing-extensions",
+          "version": "4.16.0",
+          "next": null,
+          "result": "resolved",
+          "action": "expanded"
+        }
+      ],
+      "budgets": [
+        {
+          "limit": 1,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 5
+        },
+        {
+          "limit": 2,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 5
+        },
+        {
+          "limit": 8,
+          "status": "incomplete",
+          "issues": [
+            "search budget exhausted"
+          ],
+          "citations": 36
+        },
+        {
+          "limit": 9,
+          "status": "resolved",
+          "issues": [],
+          "citations": 36
+        }
+      ],
+      "conflict_paths": {
+        "count": 0,
+        "groups": {
+          "certifi": [],
+          "httpcore_h11": [],
+          "idna": [],
+          "typing_extensions": []
+        }
+      }
+    }
+  ],
+  "workloads": {
+    "observed": {
+      "source": "two observed finite pools",
+      "requests": 48,
+      "revisions": 2,
+      "answers_sha256": "4d932ad70bbb25fb558f9cfde6c9229577f0d034b0967c5dd362d66095cd3fc6",
+      "modes": {
+        "full": {
+          "first": {
+            "decoded": 54,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 116,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "updates": {
+            "decoded": 62,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          }
+        },
+        "coarse": {
+          "first": {
+            "decoded": 54,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 85,
+            "guard_checks": 405,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "updates": {
+            "decoded": 31,
+            "guard_checks": 405,
+            "event_visits": 0,
+            "row_comparisons": 0
+          }
+        },
+        "ranked": {
+          "first": {
+            "decoded": 54,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 85,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 45
+          },
+          "updates": {
+            "decoded": 31,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 45
+          }
+        },
+        "notes": {
+          "first": {
+            "decoded": 54,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 24,
+            "states": 82,
+            "visits": 82,
+            "early_rejections": 0,
+            "expanded": 82,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 82
+          },
+          "total": {
+            "decoded": 85,
+            "guard_checks": 405,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 42,
+            "states": 567,
+            "visits": 567,
+            "early_rejections": 0,
+            "expanded": 535,
+            "hits": 32,
+            "rejected_hits": 0,
+            "read_checks": 119,
+            "invalidations": 0,
+            "evictions": 23,
+            "entries": 512
+          },
+          "updates": {
+            "decoded": 31,
+            "guard_checks": 405,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 18,
+            "states": 485,
+            "visits": 485,
+            "early_rejections": 0,
+            "expanded": 453,
+            "hits": 32,
+            "rejected_hits": 0,
+            "read_checks": 119,
+            "invalidations": 0,
+            "evictions": 23
+          }
+        },
+        "early": {
+          "first": {
+            "decoded": 54,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 24,
+            "states": 82,
+            "visits": 82,
+            "early_rejections": 0,
+            "expanded": 82,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 0
+          },
+          "total": {
+            "decoded": 85,
+            "guard_checks": 405,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 42,
+            "states": 567,
+            "visits": 567,
+            "early_rejections": 287,
+            "expanded": 280,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 0
+          },
+          "updates": {
+            "decoded": 31,
+            "guard_checks": 405,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 18,
+            "states": 485,
+            "visits": 485,
+            "early_rejections": 287,
+            "expanded": 198,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0
+          }
+        },
+        "both": {
+          "first": {
+            "decoded": 54,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 24,
+            "states": 82,
+            "visits": 82,
+            "early_rejections": 0,
+            "expanded": 82,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 82
+          },
+          "total": {
+            "decoded": 85,
+            "guard_checks": 405,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 42,
+            "states": 567,
+            "visits": 567,
+            "early_rejections": 287,
+            "expanded": 248,
+            "hits": 32,
+            "rejected_hits": 0,
+            "read_checks": 119,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 248
+          },
+          "updates": {
+            "decoded": 31,
+            "guard_checks": 405,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 18,
+            "states": 485,
+            "visits": 485,
+            "early_rejections": 287,
+            "expanded": 166,
+            "hits": 32,
+            "rejected_hits": 0,
+            "read_checks": 119,
+            "invalidations": 0,
+            "evictions": 0
+          }
+        }
+      },
+      "counted_coarse": {
+        "first": {
+          "decoded": 54,
+          "guard_checks": 0,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 24,
+          "states": 82,
+          "visits": 82,
+          "early_rejections": 0,
+          "expanded": 82,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0,
+          "entries": 0
+        },
+        "total": {
+          "decoded": 85,
+          "guard_checks": 405,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 42,
+          "states": 567,
+          "visits": 567,
+          "early_rejections": 0,
+          "expanded": 567,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0,
+          "entries": 0
+        },
+        "updates": {
+          "decoded": 31,
+          "guard_checks": 405,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 18,
+          "states": 485,
+          "visits": 485,
+          "early_rejections": 0,
+          "expanded": 485,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0
+        }
+      }
+    },
+    "repeated": {
+      "source": "public records with synthetic visibility and policy changes",
+      "requests": 18,
+      "revisions": 6,
+      "answers_sha256": "093c7b3bb46ae18f29f211369684596454574890ea7e3a99222b4e72b7a45549",
+      "modes": {
+        "full": {
+          "first": {
+            "decoded": 57,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 331,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "updates": {
+            "decoded": 274,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          }
+        },
+        "coarse": {
+          "first": {
+            "decoded": 57,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 69,
+            "guard_checks": 235,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "updates": {
+            "decoded": 12,
+            "guard_checks": 235,
+            "event_visits": 0,
+            "row_comparisons": 0
+          }
+        },
+        "ranked": {
+          "first": {
+            "decoded": 57,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 69,
+            "guard_checks": 0,
+            "event_visits": 27,
+            "row_comparisons": 11
+          },
+          "updates": {
+            "decoded": 12,
+            "guard_checks": 0,
+            "event_visits": 27,
+            "row_comparisons": 11
+          }
+        },
+        "notes": {
+          "first": {
+            "decoded": 57,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 3,
+            "states": 234,
+            "visits": 234,
+            "early_rejections": 0,
+            "expanded": 234,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 234
+          },
+          "total": {
+            "decoded": 69,
+            "guard_checks": 235,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 15,
+            "states": 525,
+            "visits": 525,
+            "early_rejections": 0,
+            "expanded": 248,
+            "hits": 277,
+            "rejected_hits": 147,
+            "read_checks": 4116,
+            "invalidations": 8,
+            "evictions": 0,
+            "entries": 240
+          },
+          "updates": {
+            "decoded": 12,
+            "guard_checks": 235,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 12,
+            "states": 291,
+            "visits": 291,
+            "early_rejections": 0,
+            "expanded": 14,
+            "hits": 277,
+            "rejected_hits": 147,
+            "read_checks": 4116,
+            "invalidations": 8,
+            "evictions": 0
+          }
+        },
+        "early": {
+          "first": {
+            "decoded": 57,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 3,
+            "states": 234,
+            "visits": 234,
+            "early_rejections": 147,
+            "expanded": 87,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 0
+          },
+          "total": {
+            "decoded": 69,
+            "guard_checks": 235,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 15,
+            "states": 525,
+            "visits": 525,
+            "early_rejections": 294,
+            "expanded": 231,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 0
+          },
+          "updates": {
+            "decoded": 12,
+            "guard_checks": 235,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 12,
+            "states": 291,
+            "visits": 291,
+            "early_rejections": 147,
+            "expanded": 144,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0
+          }
+        },
+        "both": {
+          "first": {
+            "decoded": 57,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 3,
+            "states": 234,
+            "visits": 234,
+            "early_rejections": 147,
+            "expanded": 87,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 87
+          },
+          "total": {
+            "decoded": 69,
+            "guard_checks": 235,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 15,
+            "states": 525,
+            "visits": 525,
+            "early_rejections": 294,
+            "expanded": 101,
+            "hits": 130,
+            "rejected_hits": 0,
+            "read_checks": 1784,
+            "invalidations": 8,
+            "evictions": 0,
+            "entries": 93
+          },
+          "updates": {
+            "decoded": 12,
+            "guard_checks": 235,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 12,
+            "states": 291,
+            "visits": 291,
+            "early_rejections": 147,
+            "expanded": 14,
+            "hits": 130,
+            "rejected_hits": 0,
+            "read_checks": 1784,
+            "invalidations": 8,
+            "evictions": 0
+          }
+        }
+      },
+      "counted_coarse": {
+        "first": {
+          "decoded": 57,
+          "guard_checks": 0,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 3,
+          "states": 234,
+          "visits": 234,
+          "early_rejections": 0,
+          "expanded": 234,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0,
+          "entries": 0
+        },
+        "total": {
+          "decoded": 69,
+          "guard_checks": 235,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 15,
+          "states": 525,
+          "visits": 525,
+          "early_rejections": 0,
+          "expanded": 525,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0,
+          "entries": 0
+        },
+        "updates": {
+          "decoded": 12,
+          "guard_checks": 235,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 12,
+          "states": 291,
+          "visits": 291,
+          "early_rejections": 0,
+          "expanded": 291,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0
+        }
+      }
+    },
+    "easy": {
+      "source": "synthetic singleton domains, no backtracking",
+      "requests": 60,
+      "revisions": 5,
+      "answers_sha256": "da1f64e261aec2057e12ba3a9c4c46e7b4079af2f5ded098831bb23ab40294fe",
+      "modes": {
+        "full": {
+          "first": {
+            "decoded": 26,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 130,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "updates": {
+            "decoded": 104,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          }
+        },
+        "coarse": {
+          "first": {
+            "decoded": 26,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 74,
+            "guard_checks": 2184,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "updates": {
+            "decoded": 48,
+            "guard_checks": 2184,
+            "event_visits": 0,
+            "row_comparisons": 0
+          }
+        },
+        "ranked": {
+          "first": {
+            "decoded": 26,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0
+          },
+          "total": {
+            "decoded": 74,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 48
+          },
+          "updates": {
+            "decoded": 48,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 48
+          }
+        },
+        "notes": {
+          "first": {
+            "decoded": 26,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 12,
+            "states": 24,
+            "visits": 24,
+            "early_rejections": 0,
+            "expanded": 24,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 24
+          },
+          "total": {
+            "decoded": 74,
+            "guard_checks": 2184,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 60,
+            "states": 120,
+            "visits": 120,
+            "early_rejections": 0,
+            "expanded": 72,
+            "hits": 48,
+            "rejected_hits": 0,
+            "read_checks": 48,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 72
+          },
+          "updates": {
+            "decoded": 48,
+            "guard_checks": 2184,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 48,
+            "states": 96,
+            "visits": 96,
+            "early_rejections": 0,
+            "expanded": 48,
+            "hits": 48,
+            "rejected_hits": 0,
+            "read_checks": 48,
+            "invalidations": 0,
+            "evictions": 0
+          }
+        },
+        "early": {
+          "first": {
+            "decoded": 26,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 12,
+            "states": 24,
+            "visits": 24,
+            "early_rejections": 0,
+            "expanded": 24,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 0
+          },
+          "total": {
+            "decoded": 74,
+            "guard_checks": 2184,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 60,
+            "states": 120,
+            "visits": 120,
+            "early_rejections": 0,
+            "expanded": 120,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 0
+          },
+          "updates": {
+            "decoded": 48,
+            "guard_checks": 2184,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 48,
+            "states": 96,
+            "visits": 96,
+            "early_rejections": 0,
+            "expanded": 96,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0
+          }
+        },
+        "both": {
+          "first": {
+            "decoded": 26,
+            "guard_checks": 0,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 12,
+            "states": 24,
+            "visits": 24,
+            "early_rejections": 0,
+            "expanded": 24,
+            "hits": 0,
+            "rejected_hits": 0,
+            "read_checks": 0,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 24
+          },
+          "total": {
+            "decoded": 74,
+            "guard_checks": 2184,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 60,
+            "states": 120,
+            "visits": 120,
+            "early_rejections": 0,
+            "expanded": 72,
+            "hits": 48,
+            "rejected_hits": 0,
+            "read_checks": 48,
+            "invalidations": 0,
+            "evictions": 0,
+            "entries": 72
+          },
+          "updates": {
+            "decoded": 48,
+            "guard_checks": 2184,
+            "event_visits": 0,
+            "row_comparisons": 0,
+            "calls": 48,
+            "states": 96,
+            "visits": 96,
+            "early_rejections": 0,
+            "expanded": 48,
+            "hits": 48,
+            "rejected_hits": 0,
+            "read_checks": 48,
+            "invalidations": 0,
+            "evictions": 0
+          }
+        }
+      },
+      "counted_coarse": {
+        "first": {
+          "decoded": 26,
+          "guard_checks": 0,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 12,
+          "states": 24,
+          "visits": 24,
+          "early_rejections": 0,
+          "expanded": 24,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0,
+          "entries": 0
+        },
+        "total": {
+          "decoded": 74,
+          "guard_checks": 2184,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 60,
+          "states": 120,
+          "visits": 120,
+          "early_rejections": 0,
+          "expanded": 120,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0,
+          "entries": 0
+        },
+        "updates": {
+          "decoded": 48,
+          "guard_checks": 2184,
+          "event_visits": 0,
+          "row_comparisons": 0,
+          "calls": 48,
+          "states": 96,
+          "visits": 96,
+          "early_rejections": 0,
+          "expanded": 96,
+          "hits": 0,
+          "rejected_hits": 0,
+          "read_checks": 0,
+          "invalidations": 0,
+          "evictions": 0
+        }
+      }
+    }
+  }
+}

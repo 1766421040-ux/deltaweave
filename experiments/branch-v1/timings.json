@@ -1,0 +1,2032 @@
+{
+  "python": "3.12.16",
+  "packaging": "26.4",
+  "platform": "Darwin",
+  "machine": "arm64",
+  "runs": {
+    "observed": {
+      "samples": {
+        "full": [
+          {
+            "wall_ns": {
+              "first": 181889292,
+              "updates": 1315121917,
+              "total": 1497011209
+            },
+            "cpu_ns": {
+              "first": 97037000,
+              "updates": 614530000,
+              "total": 711567000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 95621750,
+              "updates": 741007208,
+              "total": 836628958
+            },
+            "cpu_ns": {
+              "first": 87567000,
+              "updates": 614454000,
+              "total": 702021000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 110681167,
+              "updates": 633847583,
+              "total": 744528750
+            },
+            "cpu_ns": {
+              "first": 101399000,
+              "updates": 564815000,
+              "total": 666214000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 132145833,
+              "updates": 762865459,
+              "total": 895011292
+            },
+            "cpu_ns": {
+              "first": 102847000,
+              "updates": 602976000,
+              "total": 705823000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 121354583,
+              "updates": 812117709,
+              "total": 933472292
+            },
+            "cpu_ns": {
+              "first": 93988000,
+              "updates": 593447000,
+              "total": 687435000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 91685208,
+              "updates": 558918667,
+              "total": 650603875
+            },
+            "cpu_ns": {
+              "first": 85336000,
+              "updates": 532195000,
+              "total": 617531000
+            }
+          }
+        ],
+        "coarse": [
+          {
+            "wall_ns": {
+              "first": 217133666,
+              "updates": 901902750,
+              "total": 1119036416
+            },
+            "cpu_ns": {
+              "first": 91260000,
+              "updates": 594274000,
+              "total": 685534000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 142356417,
+              "updates": 810263958,
+              "total": 952620375
+            },
+            "cpu_ns": {
+              "first": 108602000,
+              "updates": 606179000,
+              "total": 714781000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 92600834,
+              "updates": 671933791,
+              "total": 764534625
+            },
+            "cpu_ns": {
+              "first": 85950000,
+              "updates": 587539000,
+              "total": 673489000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 150390166,
+              "updates": 734190667,
+              "total": 884580833
+            },
+            "cpu_ns": {
+              "first": 101196000,
+              "updates": 556865000,
+              "total": 658061000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 117273208,
+              "updates": 712560542,
+              "total": 829833750
+            },
+            "cpu_ns": {
+              "first": 95575000,
+              "updates": 569306000,
+              "total": 664881000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 88339041,
+              "updates": 661689542,
+              "total": 750028583
+            },
+            "cpu_ns": {
+              "first": 84074000,
+              "updates": 562312000,
+              "total": 646386000
+            }
+          }
+        ],
+        "ranked": [
+          {
+            "wall_ns": {
+              "first": 165358250,
+              "updates": 902614000,
+              "total": 1067972250
+            },
+            "cpu_ns": {
+              "first": 94557000,
+              "updates": 592473000,
+              "total": 687030000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 129467958,
+              "updates": 767098125,
+              "total": 896566083
+            },
+            "cpu_ns": {
+              "first": 93512000,
+              "updates": 577126000,
+              "total": 670638000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 120553042,
+              "updates": 812136708,
+              "total": 932689750
+            },
+            "cpu_ns": {
+              "first": 96967000,
+              "updates": 598782000,
+              "total": 695749000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 105824750,
+              "updates": 644440208,
+              "total": 750264958
+            },
+            "cpu_ns": {
+              "first": 89633000,
+              "updates": 563478000,
+              "total": 653111000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 105592000,
+              "updates": 684513084,
+              "total": 790105084
+            },
+            "cpu_ns": {
+              "first": 91874000,
+              "updates": 578840000,
+              "total": 670714000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 106483250,
+              "updates": 707667500,
+              "total": 814150750
+            },
+            "cpu_ns": {
+              "first": 94656000,
+              "updates": 573235000,
+              "total": 667891000
+            }
+          }
+        ],
+        "notes": [
+          {
+            "wall_ns": {
+              "first": 193080958,
+              "updates": 1315170500,
+              "total": 1508251458
+            },
+            "cpu_ns": {
+              "first": 106119000,
+              "updates": 694494000,
+              "total": 800613000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 127075625,
+              "updates": 730476625,
+              "total": 857552250
+            },
+            "cpu_ns": {
+              "first": 100271000,
+              "updates": 605907000,
+              "total": 706178000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 120562875,
+              "updates": 728038167,
+              "total": 848601042
+            },
+            "cpu_ns": {
+              "first": 105838000,
+              "updates": 617323000,
+              "total": 723161000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 86130292,
+              "updates": 627719583,
+              "total": 713849875
+            },
+            "cpu_ns": {
+              "first": 83318000,
+              "updates": 583620000,
+              "total": 666938000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 111949708,
+              "updates": 697703750,
+              "total": 809653458
+            },
+            "cpu_ns": {
+              "first": 91449000,
+              "updates": 622289000,
+              "total": 713738000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 113132666,
+              "updates": 864778167,
+              "total": 977910833
+            },
+            "cpu_ns": {
+              "first": 89477000,
+              "updates": 642400000,
+              "total": 731877000
+            }
+          }
+        ],
+        "early": [
+          {
+            "wall_ns": {
+              "first": 96879375,
+              "updates": 404975875,
+              "total": 501855250
+            },
+            "cpu_ns": {
+              "first": 84830000,
+              "updates": 271587000,
+              "total": 356417000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 127771584,
+              "updates": 300402500,
+              "total": 428174084
+            },
+            "cpu_ns": {
+              "first": 100019000,
+              "updates": 255774000,
+              "total": 355793000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 118109708,
+              "updates": 289473208,
+              "total": 407582916
+            },
+            "cpu_ns": {
+              "first": 99997000,
+              "updates": 258659000,
+              "total": 358656000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 86047458,
+              "updates": 224984083,
+              "total": 311031541
+            },
+            "cpu_ns": {
+              "first": 83286000,
+              "updates": 220470000,
+              "total": 303756000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 116457792,
+              "updates": 258218458,
+              "total": 374676250
+            },
+            "cpu_ns": {
+              "first": 96878000,
+              "updates": 244257000,
+              "total": 341135000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 92677417,
+              "updates": 319317708,
+              "total": 411995125
+            },
+            "cpu_ns": {
+              "first": 83940000,
+              "updates": 253351000,
+              "total": 337291000
+            }
+          }
+        ],
+        "both": [
+          {
+            "wall_ns": {
+              "first": 147384667,
+              "updates": 397374750,
+              "total": 544759417
+            },
+            "cpu_ns": {
+              "first": 101281000,
+              "updates": 293282000,
+              "total": 394563000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 94975292,
+              "updates": 395999375,
+              "total": 490974667
+            },
+            "cpu_ns": {
+              "first": 87284000,
+              "updates": 289254000,
+              "total": 376538000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 124347041,
+              "updates": 326951542,
+              "total": 451298583
+            },
+            "cpu_ns": {
+              "first": 104046000,
+              "updates": 263523000,
+              "total": 367569000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 100607750,
+              "updates": 281248000,
+              "total": 381855750
+            },
+            "cpu_ns": {
+              "first": 88239000,
+              "updates": 242305000,
+              "total": 330544000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 123742958,
+              "updates": 344512250,
+              "total": 468255208
+            },
+            "cpu_ns": {
+              "first": 104722000,
+              "updates": 269334000,
+              "total": 374056000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 88917791,
+              "updates": 304797250,
+              "total": 393715041
+            },
+            "cpu_ns": {
+              "first": 85822000,
+              "updates": 277233000,
+              "total": 363055000
+            }
+          }
+        ]
+      },
+      "peak_python_bytes": {
+        "full": 5126885,
+        "coarse": 5080099,
+        "ranked": 5119024,
+        "notes": 9204216,
+        "early": 5040224,
+        "both": 8244644
+      }
+    },
+    "repeated": {
+      "samples": {
+        "full": [
+          {
+            "wall_ns": {
+              "first": 236926791,
+              "updates": 302654584,
+              "total": 539581375
+            },
+            "cpu_ns": {
+              "first": 233170000,
+              "updates": 298819000,
+              "total": 531989000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 231091709,
+              "updates": 348121208,
+              "total": 579212917
+            },
+            "cpu_ns": {
+              "first": 228697000,
+              "updates": 307556000,
+              "total": 536253000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 345554042,
+              "updates": 674924791,
+              "total": 1020478833
+            },
+            "cpu_ns": {
+              "first": 272012000,
+              "updates": 342661000,
+              "total": 614673000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 246521625,
+              "updates": 327749042,
+              "total": 574270667
+            },
+            "cpu_ns": {
+              "first": 239960000,
+              "updates": 319530000,
+              "total": 559490000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 236079500,
+              "updates": 315815625,
+              "total": 551895125
+            },
+            "cpu_ns": {
+              "first": 232903000,
+              "updates": 309246000,
+              "total": 542149000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 299439250,
+              "updates": 629383875,
+              "total": 928823125
+            },
+            "cpu_ns": {
+              "first": 265021000,
+              "updates": 358054000,
+              "total": 623075000
+            }
+          }
+        ],
+        "coarse": [
+          {
+            "wall_ns": {
+              "first": 239599833,
+              "updates": 326878083,
+              "total": 566477916
+            },
+            "cpu_ns": {
+              "first": 234973000,
+              "updates": 318299000,
+              "total": 553272000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 236498750,
+              "updates": 294970000,
+              "total": 531468750
+            },
+            "cpu_ns": {
+              "first": 232407000,
+              "updates": 292719000,
+              "total": 525126000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 314063459,
+              "updates": 399649750,
+              "total": 713713209
+            },
+            "cpu_ns": {
+              "first": 266456000,
+              "updates": 341144000,
+              "total": 607600000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 277404583,
+              "updates": 387304917,
+              "total": 664709500
+            },
+            "cpu_ns": {
+              "first": 259074000,
+              "updates": 322339000,
+              "total": 581413000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 232157375,
+              "updates": 293980667,
+              "total": 526138042
+            },
+            "cpu_ns": {
+              "first": 229330000,
+              "updates": 291303000,
+              "total": 520633000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 638272916,
+              "updates": 862818167,
+              "total": 1501091083
+            },
+            "cpu_ns": {
+              "first": 295874000,
+              "updates": 371009000,
+              "total": 666883000
+            }
+          }
+        ],
+        "ranked": [
+          {
+            "wall_ns": {
+              "first": 258576542,
+              "updates": 305216833,
+              "total": 563793375
+            },
+            "cpu_ns": {
+              "first": 251078000,
+              "updates": 300137000,
+              "total": 551215000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 234281583,
+              "updates": 300551584,
+              "total": 534833167
+            },
+            "cpu_ns": {
+              "first": 230996000,
+              "updates": 295076000,
+              "total": 526072000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 237039125,
+              "updates": 318775750,
+              "total": 555814875
+            },
+            "cpu_ns": {
+              "first": 231586000,
+              "updates": 312351000,
+              "total": 543937000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 279586042,
+              "updates": 364255417,
+              "total": 643841459
+            },
+            "cpu_ns": {
+              "first": 261206000,
+              "updates": 326614000,
+              "total": 587820000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 248514375,
+              "updates": 303292542,
+              "total": 551806917
+            },
+            "cpu_ns": {
+              "first": 241820000,
+              "updates": 295243000,
+              "total": 537063000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 700999834,
+              "updates": 909528000,
+              "total": 1610527834
+            },
+            "cpu_ns": {
+              "first": 294428000,
+              "updates": 378003000,
+              "total": 672431000
+            }
+          }
+        ],
+        "notes": [
+          {
+            "wall_ns": {
+              "first": 255637084,
+              "updates": 66658458,
+              "total": 322295542
+            },
+            "cpu_ns": {
+              "first": 250752000,
+              "updates": 64962000,
+              "total": 315714000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 241741458,
+              "updates": 56999458,
+              "total": 298740916
+            },
+            "cpu_ns": {
+              "first": 240498000,
+              "updates": 56703000,
+              "total": 297201000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 317488375,
+              "updates": 73942500,
+              "total": 391430875
+            },
+            "cpu_ns": {
+              "first": 289171000,
+              "updates": 68179000,
+              "total": 357350000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 312710417,
+              "updates": 69349792,
+              "total": 382060209
+            },
+            "cpu_ns": {
+              "first": 286715000,
+              "updates": 66326000,
+              "total": 353041000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 296270750,
+              "updates": 61085542,
+              "total": 357356292
+            },
+            "cpu_ns": {
+              "first": 276995000,
+              "updates": 60388000,
+              "total": 337383000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 558922792,
+              "updates": 88551708,
+              "total": 647474500
+            },
+            "cpu_ns": {
+              "first": 304772000,
+              "updates": 67571000,
+              "total": 372343000
+            }
+          }
+        ],
+        "early": [
+          {
+            "wall_ns": {
+              "first": 107702500,
+              "updates": 186609750,
+              "total": 294312250
+            },
+            "cpu_ns": {
+              "first": 104408000,
+              "updates": 175692000,
+              "total": 280100000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 93777209,
+              "updates": 160017416,
+              "total": 253794625
+            },
+            "cpu_ns": {
+              "first": 92691000,
+              "updates": 158770000,
+              "total": 251461000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 112377833,
+              "updates": 229651167,
+              "total": 342029000
+            },
+            "cpu_ns": {
+              "first": 105650000,
+              "updates": 210085000,
+              "total": 315735000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 102978959,
+              "updates": 171155291,
+              "total": 274134250
+            },
+            "cpu_ns": {
+              "first": 99121000,
+              "updates": 166313000,
+              "total": 265434000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 114781667,
+              "updates": 170511375,
+              "total": 285293042
+            },
+            "cpu_ns": {
+              "first": 105146000,
+              "updates": 165193000,
+              "total": 270339000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 119004458,
+              "updates": 208392417,
+              "total": 327396875
+            },
+            "cpu_ns": {
+              "first": 107241000,
+              "updates": 178982000,
+              "total": 286223000
+            }
+          }
+        ],
+        "both": [
+          {
+            "wall_ns": {
+              "first": 108784250,
+              "updates": 53741209,
+              "total": 162525459
+            },
+            "cpu_ns": {
+              "first": 105326000,
+              "updates": 53556000,
+              "total": 158882000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 93737250,
+              "updates": 56944750,
+              "total": 150682000
+            },
+            "cpu_ns": {
+              "first": 92821000,
+              "updates": 55768000,
+              "total": 148589000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 108682833,
+              "updates": 68346875,
+              "total": 177029708
+            },
+            "cpu_ns": {
+              "first": 101640000,
+              "updates": 65308000,
+              "total": 166948000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 111930625,
+              "updates": 56828708,
+              "total": 168759333
+            },
+            "cpu_ns": {
+              "first": 107350000,
+              "updates": 55600000,
+              "total": 162950000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 101147708,
+              "updates": 63588125,
+              "total": 164735833
+            },
+            "cpu_ns": {
+              "first": 99341000,
+              "updates": 62635000,
+              "total": 161976000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 156464042,
+              "updates": 77964208,
+              "total": 234428250
+            },
+            "cpu_ns": {
+              "first": 126401000,
+              "updates": 70397000,
+              "total": 196798000
+            }
+          }
+        ]
+      },
+      "peak_python_bytes": {
+        "full": 3648149,
+        "coarse": 3379785,
+        "ranked": 3403150,
+        "notes": 5392478,
+        "early": 3338270,
+        "both": 4647046
+      }
+    },
+    "easy": {
+      "samples": {
+        "full": [
+          {
+            "wall_ns": {
+              "first": 18253041,
+              "updates": 86320167,
+              "total": 104573208
+            },
+            "cpu_ns": {
+              "first": 18095000,
+              "updates": 80678000,
+              "total": 98773000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 31277000,
+              "updates": 390825375,
+              "total": 422102375
+            },
+            "cpu_ns": {
+              "first": 24853000,
+              "updates": 117771000,
+              "total": 142624000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 31077167,
+              "updates": 196038458,
+              "total": 227115625
+            },
+            "cpu_ns": {
+              "first": 18966000,
+              "updates": 89225000,
+              "total": 108191000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 19846000,
+              "updates": 212716000,
+              "total": 232562000
+            },
+            "cpu_ns": {
+              "first": 19442000,
+              "updates": 116710000,
+              "total": 136152000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 47421208,
+              "updates": 122144500,
+              "total": 169565708
+            },
+            "cpu_ns": {
+              "first": 29353000,
+              "updates": 98475000,
+              "total": 127828000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 51041541,
+              "updates": 144851500,
+              "total": 195893041
+            },
+            "cpu_ns": {
+              "first": 27408000,
+              "updates": 107008000,
+              "total": 134416000
+            }
+          }
+        ],
+        "coarse": [
+          {
+            "wall_ns": {
+              "first": 21261625,
+              "updates": 80537291,
+              "total": 101798916
+            },
+            "cpu_ns": {
+              "first": 20037000,
+              "updates": 77062000,
+              "total": 97099000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 30189292,
+              "updates": 133402208,
+              "total": 163591500
+            },
+            "cpu_ns": {
+              "first": 23505000,
+              "updates": 107890000,
+              "total": 131395000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 48982750,
+              "updates": 183644250,
+              "total": 232627000
+            },
+            "cpu_ns": {
+              "first": 24361000,
+              "updates": 89850000,
+              "total": 114211000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 87551333,
+              "updates": 164084584,
+              "total": 251635917
+            },
+            "cpu_ns": {
+              "first": 28413000,
+              "updates": 107208000,
+              "total": 135621000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 27370209,
+              "updates": 113559541,
+              "total": 140929750
+            },
+            "cpu_ns": {
+              "first": 24532000,
+              "updates": 102479000,
+              "total": 127011000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 23837084,
+              "updates": 108928125,
+              "total": 132765209
+            },
+            "cpu_ns": {
+              "first": 23026000,
+              "updates": 97250000,
+              "total": 120276000
+            }
+          }
+        ],
+        "ranked": [
+          {
+            "wall_ns": {
+              "first": 19513833,
+              "updates": 80955333,
+              "total": 100469166
+            },
+            "cpu_ns": {
+              "first": 18820000,
+              "updates": 78805000,
+              "total": 97625000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 23712208,
+              "updates": 107346000,
+              "total": 131058208
+            },
+            "cpu_ns": {
+              "first": 20838000,
+              "updates": 93517000,
+              "total": 114355000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 33109334,
+              "updates": 299942791,
+              "total": 333052125
+            },
+            "cpu_ns": {
+              "first": 24290000,
+              "updates": 123275000,
+              "total": 147565000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 38786542,
+              "updates": 124307166,
+              "total": 163093708
+            },
+            "cpu_ns": {
+              "first": 27147000,
+              "updates": 97059000,
+              "total": 124206000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 28745042,
+              "updates": 125478792,
+              "total": 154223834
+            },
+            "cpu_ns": {
+              "first": 24512000,
+              "updates": 95677000,
+              "total": 120189000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 27644792,
+              "updates": 112165583,
+              "total": 139810375
+            },
+            "cpu_ns": {
+              "first": 24134000,
+              "updates": 99055000,
+              "total": 123189000
+            }
+          }
+        ],
+        "notes": [
+          {
+            "wall_ns": {
+              "first": 20897334,
+              "updates": 87164791,
+              "total": 108062125
+            },
+            "cpu_ns": {
+              "first": 20744000,
+              "updates": 84913000,
+              "total": 105657000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 39190917,
+              "updates": 210976708,
+              "total": 250167625
+            },
+            "cpu_ns": {
+              "first": 28156000,
+              "updates": 105823000,
+              "total": 133979000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 19049917,
+              "updates": 130784583,
+              "total": 149834500
+            },
+            "cpu_ns": {
+              "first": 17721000,
+              "updates": 87917000,
+              "total": 105638000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 94862000,
+              "updates": 184418583,
+              "total": 279280583
+            },
+            "cpu_ns": {
+              "first": 24853000,
+              "updates": 113363000,
+              "total": 138216000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 31625625,
+              "updates": 134045166,
+              "total": 165670791
+            },
+            "cpu_ns": {
+              "first": 24759000,
+              "updates": 106761000,
+              "total": 131520000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 33581917,
+              "updates": 297716750,
+              "total": 331298667
+            },
+            "cpu_ns": {
+              "first": 29092000,
+              "updates": 98451000,
+              "total": 127543000
+            }
+          }
+        ],
+        "early": [
+          {
+            "wall_ns": {
+              "first": 22627958,
+              "updates": 87797333,
+              "total": 110425291
+            },
+            "cpu_ns": {
+              "first": 21317000,
+              "updates": 82440000,
+              "total": 103757000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 43354333,
+              "updates": 194385417,
+              "total": 237739750
+            },
+            "cpu_ns": {
+              "first": 29328000,
+              "updates": 109681000,
+              "total": 139009000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 25336875,
+              "updates": 104021291,
+              "total": 129358166
+            },
+            "cpu_ns": {
+              "first": 21110000,
+              "updates": 88631000,
+              "total": 109741000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 38656417,
+              "updates": 161230125,
+              "total": 199886542
+            },
+            "cpu_ns": {
+              "first": 24541000,
+              "updates": 93583000,
+              "total": 118124000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 43220250,
+              "updates": 139745375,
+              "total": 182965625
+            },
+            "cpu_ns": {
+              "first": 27804000,
+              "updates": 109456000,
+              "total": 137260000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 69957916,
+              "updates": 170058292,
+              "total": 240016208
+            },
+            "cpu_ns": {
+              "first": 24355000,
+              "updates": 105934000,
+              "total": 130289000
+            }
+          }
+        ],
+        "both": [
+          {
+            "wall_ns": {
+              "first": 30691000,
+              "updates": 244559167,
+              "total": 275250167
+            },
+            "cpu_ns": {
+              "first": 23328000,
+              "updates": 94499000,
+              "total": 117827000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 36845833,
+              "updates": 122059167,
+              "total": 158905000
+            },
+            "cpu_ns": {
+              "first": 28754000,
+              "updates": 101748000,
+              "total": 130502000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 61488625,
+              "updates": 197164333,
+              "total": 258652958
+            },
+            "cpu_ns": {
+              "first": 26427000,
+              "updates": 101851000,
+              "total": 128278000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 89144333,
+              "updates": 211255334,
+              "total": 300399667
+            },
+            "cpu_ns": {
+              "first": 26237000,
+              "updates": 105807000,
+              "total": 132044000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 27227750,
+              "updates": 133704000,
+              "total": 160931750
+            },
+            "cpu_ns": {
+              "first": 25432000,
+              "updates": 110783000,
+              "total": 136215000
+            }
+          },
+          {
+            "wall_ns": {
+              "first": 106236042,
+              "updates": 196329208,
+              "total": 302565250
+            },
+            "cpu_ns": {
+              "first": 31264000,
+              "updates": 118052000,
+              "total": 149316000
+            }
+          }
+        ]
+      },
+      "peak_python_bytes": {
+        "full": 3520389,
+        "coarse": 3481247,
+        "ranked": 3534940,
+        "notes": 3692970,
+        "early": 3499761,
+        "both": 3700659
+      }
+    }
+  },
+  "summary": {
+    "observed": {
+      "full": {
+        "wall_ns": {
+          "first": {
+            "min": 91685208,
+            "median": 116017875.0,
+            "max": 181889292
+          },
+          "updates": {
+            "min": 558918667,
+            "median": 751936333.5,
+            "max": 1315121917
+          },
+          "total": {
+            "min": 650603875,
+            "median": 865820125.0,
+            "max": 1497011209
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 85336000,
+            "median": 95512500.0,
+            "max": 102847000
+          },
+          "updates": {
+            "min": 532195000,
+            "median": 598211500.0,
+            "max": 614530000
+          },
+          "total": {
+            "min": 617531000,
+            "median": 694728000.0,
+            "max": 711567000
+          }
+        }
+      },
+      "coarse": {
+        "wall_ns": {
+          "first": {
+            "min": 88339041,
+            "median": 129814812.5,
+            "max": 217133666
+          },
+          "updates": {
+            "min": 661689542,
+            "median": 723375604.5,
+            "max": 901902750
+          },
+          "total": {
+            "min": 750028583,
+            "median": 857207291.5,
+            "max": 1119036416
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 84074000,
+            "median": 93417500.0,
+            "max": 108602000
+          },
+          "updates": {
+            "min": 556865000,
+            "median": 578422500.0,
+            "max": 606179000
+          },
+          "total": {
+            "min": 646386000,
+            "median": 669185000.0,
+            "max": 714781000
+          }
+        }
+      },
+      "ranked": {
+        "wall_ns": {
+          "first": {
+            "min": 105592000,
+            "median": 113518146.0,
+            "max": 165358250
+          },
+          "updates": {
+            "min": 644440208,
+            "median": 737382812.5,
+            "max": 902614000
+          },
+          "total": {
+            "min": 750264958,
+            "median": 855358416.5,
+            "max": 1067972250
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 89633000,
+            "median": 94034500.0,
+            "max": 96967000
+          },
+          "updates": {
+            "min": 563478000,
+            "median": 577983000.0,
+            "max": 598782000
+          },
+          "total": {
+            "min": 653111000,
+            "median": 670676000.0,
+            "max": 695749000
+          }
+        }
+      },
+      "notes": {
+        "wall_ns": {
+          "first": {
+            "min": 86130292,
+            "median": 116847770.5,
+            "max": 193080958
+          },
+          "updates": {
+            "min": 627719583,
+            "median": 729257396.0,
+            "max": 1315170500
+          },
+          "total": {
+            "min": 713849875,
+            "median": 853076646.0,
+            "max": 1508251458
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 83318000,
+            "median": 95860000.0,
+            "max": 106119000
+          },
+          "updates": {
+            "min": 583620000,
+            "median": 619806000.0,
+            "max": 694494000
+          },
+          "total": {
+            "min": 666938000,
+            "median": 718449500.0,
+            "max": 800613000
+          }
+        }
+      },
+      "early": {
+        "wall_ns": {
+          "first": {
+            "min": 86047458,
+            "median": 106668583.5,
+            "max": 127771584
+          },
+          "updates": {
+            "min": 224984083,
+            "median": 294937854.0,
+            "max": 404975875
+          },
+          "total": {
+            "min": 311031541,
+            "median": 409789020.5,
+            "max": 501855250
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 83286000,
+            "median": 90854000.0,
+            "max": 100019000
+          },
+          "updates": {
+            "min": 220470000,
+            "median": 254562500.0,
+            "max": 271587000
+          },
+          "total": {
+            "min": 303756000,
+            "median": 348464000.0,
+            "max": 358656000
+          }
+        }
+      },
+      "both": {
+        "wall_ns": {
+          "first": {
+            "min": 88917791,
+            "median": 112175354.0,
+            "max": 147384667
+          },
+          "updates": {
+            "min": 281248000,
+            "median": 335731896.0,
+            "max": 397374750
+          },
+          "total": {
+            "min": 381855750,
+            "median": 459776895.5,
+            "max": 544759417
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 85822000,
+            "median": 94760000.0,
+            "max": 104722000
+          },
+          "updates": {
+            "min": 242305000,
+            "median": 273283500.0,
+            "max": 293282000
+          },
+          "total": {
+            "min": 330544000,
+            "median": 370812500.0,
+            "max": 394563000
+          }
+        }
+      }
+    },
+    "repeated": {
+      "full": {
+        "wall_ns": {
+          "first": {
+            "min": 231091709,
+            "median": 241724208.0,
+            "max": 345554042
+          },
+          "updates": {
+            "min": 302654584,
+            "median": 337935125.0,
+            "max": 674924791
+          },
+          "total": {
+            "min": 539581375,
+            "median": 576741792.0,
+            "max": 1020478833
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 228697000,
+            "median": 236565000.0,
+            "max": 272012000
+          },
+          "updates": {
+            "min": 298819000,
+            "median": 314388000.0,
+            "max": 358054000
+          },
+          "total": {
+            "min": 531989000,
+            "median": 550819500.0,
+            "max": 623075000
+          }
+        }
+      },
+      "coarse": {
+        "wall_ns": {
+          "first": {
+            "min": 232157375,
+            "median": 258502208.0,
+            "max": 638272916
+          },
+          "updates": {
+            "min": 293980667,
+            "median": 357091500.0,
+            "max": 862818167
+          },
+          "total": {
+            "min": 526138042,
+            "median": 615593708.0,
+            "max": 1501091083
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 229330000,
+            "median": 247023500.0,
+            "max": 295874000
+          },
+          "updates": {
+            "min": 291303000,
+            "median": 320319000.0,
+            "max": 371009000
+          },
+          "total": {
+            "min": 520633000,
+            "median": 567342500.0,
+            "max": 666883000
+          }
+        }
+      },
+      "ranked": {
+        "wall_ns": {
+          "first": {
+            "min": 234281583,
+            "median": 253545458.5,
+            "max": 700999834
+          },
+          "updates": {
+            "min": 300551584,
+            "median": 311996291.5,
+            "max": 909528000
+          },
+          "total": {
+            "min": 534833167,
+            "median": 559804125.0,
+            "max": 1610527834
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 230996000,
+            "median": 246449000.0,
+            "max": 294428000
+          },
+          "updates": {
+            "min": 295076000,
+            "median": 306244000.0,
+            "max": 378003000
+          },
+          "total": {
+            "min": 526072000,
+            "median": 547576000.0,
+            "max": 672431000
+          }
+        }
+      },
+      "notes": {
+        "wall_ns": {
+          "first": {
+            "min": 241741458,
+            "median": 304490583.5,
+            "max": 558922792
+          },
+          "updates": {
+            "min": 56999458,
+            "median": 68004125.0,
+            "max": 88551708
+          },
+          "total": {
+            "min": 298740916,
+            "median": 369708250.5,
+            "max": 647474500
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 240498000,
+            "median": 281855000.0,
+            "max": 304772000
+          },
+          "updates": {
+            "min": 56703000,
+            "median": 65644000.0,
+            "max": 68179000
+          },
+          "total": {
+            "min": 297201000,
+            "median": 345212000.0,
+            "max": 372343000
+          }
+        }
+      },
+      "early": {
+        "wall_ns": {
+          "first": {
+            "min": 93777209,
+            "median": 110040166.5,
+            "max": 119004458
+          },
+          "updates": {
+            "min": 160017416,
+            "median": 178882520.5,
+            "max": 229651167
+          },
+          "total": {
+            "min": 253794625,
+            "median": 289802646.0,
+            "max": 342029000
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 92691000,
+            "median": 104777000.0,
+            "max": 107241000
+          },
+          "updates": {
+            "min": 158770000,
+            "median": 171002500.0,
+            "max": 210085000
+          },
+          "total": {
+            "min": 251461000,
+            "median": 275219500.0,
+            "max": 315735000
+          }
+        }
+      },
+      "both": {
+        "wall_ns": {
+          "first": {
+            "min": 93737250,
+            "median": 108733541.5,
+            "max": 156464042
+          },
+          "updates": {
+            "min": 53741209,
+            "median": 60266437.5,
+            "max": 77964208
+          },
+          "total": {
+            "min": 150682000,
+            "median": 166747583.0,
+            "max": 234428250
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 92821000,
+            "median": 103483000.0,
+            "max": 126401000
+          },
+          "updates": {
+            "min": 53556000,
+            "median": 59201500.0,
+            "max": 70397000
+          },
+          "total": {
+            "min": 148589000,
+            "median": 162463000.0,
+            "max": 196798000
+          }
+        }
+      }
+    },
+    "easy": {
+      "full": {
+        "wall_ns": {
+          "first": {
+            "min": 18253041,
+            "median": 31177083.5,
+            "max": 51041541
+          },
+          "updates": {
+            "min": 86320167,
+            "median": 170444979.0,
+            "max": 390825375
+          },
+          "total": {
+            "min": 104573208,
+            "median": 211504333.0,
+            "max": 422102375
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 18095000,
+            "median": 22147500.0,
+            "max": 29353000
+          },
+          "updates": {
+            "min": 80678000,
+            "median": 102741500.0,
+            "max": 117771000
+          },
+          "total": {
+            "min": 98773000,
+            "median": 131122000.0,
+            "max": 142624000
+          }
+        }
+      },
+      "coarse": {
+        "wall_ns": {
+          "first": {
+            "min": 21261625,
+            "median": 28779750.5,
+            "max": 87551333
+          },
+          "updates": {
+            "min": 80537291,
+            "median": 123480874.5,
+            "max": 183644250
+          },
+          "total": {
+            "min": 101798916,
+            "median": 152260625.0,
+            "max": 251635917
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 20037000,
+            "median": 23933000.0,
+            "max": 28413000
+          },
+          "updates": {
+            "min": 77062000,
+            "median": 99864500.0,
+            "max": 107890000
+          },
+          "total": {
+            "min": 97099000,
+            "median": 123643500.0,
+            "max": 135621000
+          }
+        }
+      },
+      "ranked": {
+        "wall_ns": {
+          "first": {
+            "min": 19513833,
+            "median": 28194917.0,
+            "max": 38786542
+          },
+          "updates": {
+            "min": 80955333,
+            "median": 118236374.5,
+            "max": 299942791
+          },
+          "total": {
+            "min": 100469166,
+            "median": 147017104.5,
+            "max": 333052125
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 18820000,
+            "median": 24212000.0,
+            "max": 27147000
+          },
+          "updates": {
+            "min": 78805000,
+            "median": 96368000.0,
+            "max": 123275000
+          },
+          "total": {
+            "min": 97625000,
+            "median": 121689000.0,
+            "max": 147565000
+          }
+        }
+      },
+      "notes": {
+        "wall_ns": {
+          "first": {
+            "min": 19049917,
+            "median": 32603771.0,
+            "max": 94862000
+          },
+          "updates": {
+            "min": 87164791,
+            "median": 159231874.5,
+            "max": 297716750
+          },
+          "total": {
+            "min": 108062125,
+            "median": 207919208.0,
+            "max": 331298667
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 17721000,
+            "median": 24806000.0,
+            "max": 29092000
+          },
+          "updates": {
+            "min": 84913000,
+            "median": 102137000.0,
+            "max": 113363000
+          },
+          "total": {
+            "min": 105638000,
+            "median": 129531500.0,
+            "max": 138216000
+          }
+        }
+      },
+      "early": {
+        "wall_ns": {
+          "first": {
+            "min": 22627958,
+            "median": 40938333.5,
+            "max": 69957916
+          },
+          "updates": {
+            "min": 87797333,
+            "median": 150487750.0,
+            "max": 194385417
+          },
+          "total": {
+            "min": 110425291,
+            "median": 191426083.5,
+            "max": 240016208
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 21110000,
+            "median": 24448000.0,
+            "max": 29328000
+          },
+          "updates": {
+            "min": 82440000,
+            "median": 99758500.0,
+            "max": 109681000
+          },
+          "total": {
+            "min": 103757000,
+            "median": 124206500.0,
+            "max": 139009000
+          }
+        }
+      },
+      "both": {
+        "wall_ns": {
+          "first": {
+            "min": 27227750,
+            "median": 49167229.0,
+            "max": 106236042
+          },
+          "updates": {
+            "min": 122059167,
+            "median": 196746770.5,
+            "max": 244559167
+          },
+          "total": {
+            "min": 158905000,
+            "median": 266951562.5,
+            "max": 302565250
+          }
+        },
+        "cpu_ns": {
+          "first": {
+            "min": 23328000,
+            "median": 26332000.0,
+            "max": 31264000
+          },
+          "updates": {
+            "min": 94499000,
+            "median": 103829000.0,
+            "max": 118052000
+          },
+          "total": {
+            "min": 117827000,
+            "median": 131273000.0,
+            "max": 149316000
+          }
+        }
+      }
+    }
+  }
+}
