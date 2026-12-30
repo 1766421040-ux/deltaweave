@@ -2,7 +2,7 @@
 
 简体中文 · [English](README.en.md) · [![CPU tests](https://github.com/1766421040-ux/deltaweave/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/deltaweave/actions/workflows/ci.yml)
 
-**[在线演示 · 回放依赖搜索](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave.html)** · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+**在线演示**　[回放依赖搜索](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave.html) · [第一名降到第四，谁来补位？](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave-ranked.html) · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
 
 DeltaWeave 是一个 Python 工具库，用来判断**数据库更新后，Agent 还能沿用哪些工具结果**。它记录每次调用实际执行的查询和依赖的子任务，按新快照复核受影响的部分，留下可回放的版本选择、来源和决策记录。
 
@@ -10,7 +10,7 @@ DeltaWeave 是一个 Python 工具库，用来判断**数据库更新后，Agent
 
 [下载单文件回放](https://raw.githubusercontent.com/1766421040-ux/deltaweave/main/docs/branch-replay.html) · [算法与反例](docs/branch-replay.md) · [架构](docs/architecture.md) · [实验结果](docs/results.md) · [数据来源与许可](NOTICE.md)
 
-把文件保存为 `branch-replay.html`，用浏览器在本地打开。若浏览器显示源码，使用“另存为”保留 `.html` 后缀即可。页面内含数据和脚本，无需 Python 或网络。点选“回退 anyio”可查看求解器何时放弃新版本。图中的 9、202、8 步对应三个不同的候选池。固定候选池后，优化保留原来的访问步数。
+将回放保存为 `branch-replay.html`，用浏览器打开。点选“回退 anyio”可查看求解器何时放弃新版本。图中的 9、202、8 步对应三个不同的候选池。固定候选池后，优化保留原来的访问步数。
 
 ![httpx 求解回放。第 8 步尝试 typing-extensions 4.14.0，低于 anyio 4.16.0 所要求的最低版本](docs/preview.png)
 
@@ -104,7 +104,7 @@ python scripts/export_branches.py experiments/branch-v1 --check docs/branch-repl
 
 ## 只取前几名时，怎样补位
 
-原先排名靠前的 A、B 中，A 降到第四。把旧榜和改动行重新排序会返回 B、A，正确答案是 B、C。C 没变，却必须进入结果。运行下面的演示，第三行的 `top` 和 `shortcut` 会给出这两种结果。
+原先排名靠前的 A、B 中，A 降到第四。把旧榜和改动行重新排序会返回 B、A，正确答案是 B、C。C 没变，却必须进入结果。[回放这次降级](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave-ranked.html)，或运行下面的命令，比较输出第三行的 `top` 和 `shortcut`。
 
 ```bash
 python scripts/benchmark_ranked.py demo

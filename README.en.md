@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · English · [![CPU tests](https://github.com/1766421040-ux/deltaweave/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/deltaweave/actions/workflows/ci.yml)
 
-**[Replay the resolver (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+**Demos in Chinese** · [Trace dependency resolution](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave.html) · [Who replaces a demoted result?](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave-ranked.html) · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
 
 DeltaWeave is a Python library for deciding **which tool results an agent can reuse after a database update**. It records the queries and subtasks behind each call, rechecks affected work against a new snapshot, and keeps a record of the decisions and their sources.
 
@@ -10,7 +10,7 @@ Suppose a tool selected `httpx 0.28.1`. Every file it cited still exists, and th
 
 [Download the offline replay](https://raw.githubusercontent.com/1766421040-ux/deltaweave/main/docs/branch-replay.html) · [Algorithm and counterexamples](docs/branch-replay.md) · [Architecture](docs/architecture.md) · [Results](docs/results.md) · [Sources and attribution](NOTICE.md)
 
-Save the download as `branch-replay.html` and open it in a browser. If you see source text, use **Save As** and keep the `.html` extension. The page embeds its data and scripts and runs offline without Python. In the Chinese viewer, choose **回退 anyio** to jump to the point where the solver tries an older version of `anyio`. The three counts below (9, 202 and 8) come from different candidate pools. For a fixed pool, the optimization preserves the visit count.
+Save the replay as `branch-replay.html` and open it locally. In the Chinese viewer, choose **回退 anyio** to jump to the point where the solver tries an older version of `anyio`. The three counts below (9, 202 and 8) come from different candidate pools. For a fixed pool, the optimization preserves the visit count.
 
 ![Dependency replay for httpx. At step 8 the solver tries typing-extensions 4.14.0, below the minimum required by anyio 4.16.0.](docs/preview.png)
 
@@ -106,7 +106,7 @@ python scripts/export_branches.py experiments/branch-v1 --check docs/branch-repl
 
 ## Repairing a top-k result
 
-Suppose A and B were the first two results. A drops to fourth. Sorting the previous top two together with the changed rows returns B and A. The correct answer is B and C, even though C never changed. Compare `top` and `shortcut` on the third line of the demo.
+Suppose A and B were the first two results. A drops to fourth. Sorting the previous top two together with the changed rows returns B and A. The correct answer is B and C, even though C never changed. [Replay the demotion](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave-ranked.html) or compare `top` and `shortcut` on the third line of the command output.
 
 ```bash
 python scripts/benchmark_ranked.py demo
