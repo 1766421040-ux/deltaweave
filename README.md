@@ -2,6 +2,8 @@
 
 简体中文 · [English](README.en.md) · [![CPU tests](https://github.com/1766421040-ux/deltaweave/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/deltaweave/actions/workflows/ci.yml)
 
+**[在线演示 · 回放依赖搜索](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave.html)** · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+
 DeltaWeave 是一个 Python 工具库，用来判断**数据库更新后，Agent 还能沿用哪些工具结果**。它记录每次调用实际执行的查询和依赖的子任务，按新快照复核受影响的部分，留下可回放的版本选择、来源和决策记录。
 
 例如，查询 `httpx` 时，旧答案 `0.28.1` 所用的文件都还在，依赖也仍然满足。但索引新增了 `0.29.0`，同一求解器从头计算会选中它。只核对旧答案引用过的行，就会漏掉这个新候选。

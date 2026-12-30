@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · English · [![CPU tests](https://github.com/1766421040-ux/deltaweave/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/deltaweave/actions/workflows/ci.yml)
 
+**[Replay the resolver (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/deltaweave.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+
 DeltaWeave is a Python library for deciding **which tool results an agent can reuse after a database update**. It records the queries and subtasks behind each call, rechecks affected work against a new snapshot, and keeps a record of the decisions and their sources.
 
 Suppose a tool selected `httpx 0.28.1`. Every file it cited still exists, and the selected dependencies still satisfy their constraints. But a fresh run now picks `0.29.0`. A cache that checks only previously returned rows will miss the new release.
