@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>检索榜单更新 · DeltaWeave</title>
+<style>
+:root{--ink:#11343d;--muted:#4c676d;--line:#d2e0de;--green:#056657;--mint:#e1f3eb;--orange:#9f4319;--mono:"SFMono-Regular",Menlo,Consolas,monospace;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#f3f7f6}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,select{font:inherit;color:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;padding:8px 12px}
+button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #2985ab;outline-offset:3px}strong,b{font-weight:650}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+body{width:min(1140px,94%);margin:auto}header,footer,.row,.pair,.version,.rank{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}header strong{font-size:19px;letter-spacing:-.05em}header span,.small,footer{font-size:13px;color:var(--muted)}
+h1{font-size:clamp(26px,3.1vw,38px);line-height:1.32;letter-spacing:-.04em;margin:21px 0 7px}h2{font-size:19px;line-height:1.4}
+.lead{color:var(--muted)}nav{display:flex;gap:8px;margin:17px 0}nav button{flex:1;font-weight:560}
+section,.box{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:14px}
+.pair{justify-content:flex-start;gap:8px}.board{display:grid;grid-template-columns:minmax(0,1fr) 20% minmax(0,1fr);margin-top:16px;--height:48px}
+.hd{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;padding-bottom:6px}
+.lane{position:relative;display:grid;grid-template-rows:repeat(5,var(--height));align-items:center}
+.lane::after{content:"";position:absolute;left:0;right:0;top:calc(2*var(--height) - 1px);border-bottom:1px dashed #69a99a}
+.rank{height:calc(var(--height) - 8px);padding:0 9px;gap:7px;font-size:14px;background:#f3f5f6;color:var(--muted);border-radius:6px}
+.rank b{font:600 15px var(--mono)}.rank span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank em{font:14px var(--mono)}.rank.in{color:var(--green);background:var(--mint)}.rank.edited{box-shadow:inset 0 0 0 1.5px #bd6e3d;color:var(--orange)}
+#paths{width:100%;height:calc(5*var(--height))}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 0}
+.legend span::before{display:inline-block;content:"";width:12px;height:10px;border-radius:2px;background:var(--mint);margin-right:6px}
+.legend span:last-child::before{background:white;border:1px solid var(--orange)}
+.result{border-bottom:1px solid var(--line);padding:10px 0 7px;margin-bottom:14px}
+.result .row{padding:4px 0;font-size:14px}.result b{font:600 19px var(--mono);color:var(--green)}.result b.warn{color:var(--orange)}
+#reason{font-size:14px;line-height:1.6;min-height:3.2em;color:var(--muted);margin:8px 0 4px}
+.cost{font-size:14px;margin-top:8px;display:grid;grid-template-columns:7em 1fr 2em;align-items:center;gap:10px}.rail{display:block;height:9px;background:#eef2f2;border-radius:5px}
+.rail i{display:block;border-radius:5px;background:#73959c;height:100%}.cost b{text-align:right;font-family:var(--mono)}.cost:nth-of-type(n+2) .rail i{background:#168172}
+#saved{margin-top:9px}
+section{margin:15px 0}.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+select{font-size:14px;max-width:100%}.version{padding:10px 0;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.version span{font-size:13px;color:var(--muted);min-width:66px}code,.version b{font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.version b{padding:0 3px}.version .fresh{color:var(--green);background:var(--mint)}
+section p{margin-top:9px}.row.wrap{flex-wrap:wrap}.lab{margin:12px 0;background:#f6f9f9;padding:12px;border-radius:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lab label{font-size:14px;white-space:nowrap}.lab select{margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}tbody tr:last-child{background:var(--mint);color:var(--green)}.dashes{color:var(--muted)}
+footer{margin:22px 0 32px;flex-wrap:wrap}footer code{font-size:12px}
+@media(max-width:960px){.layout,.group{grid-template-columns:minmax(0,1fr)}.group{gap:14px}.legend{margin-top:7px}#reason{min-height:0}.board{--height:42px}.scope{display:none}}
+@media(max-width:650px){body{width:94%}section,.box{padding:14px}header{padding:12px 0}header strong{font-size:17px}header span{font-size:12px}h1{margin-top:16px}h2{font-size:18px}.lead{font-size:14px}nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:13px 0}nav button{grid-column:span 2;padding:8px 0;font-size:13px}nav button:nth-child(n+4){grid-column:span 3}.layout{gap:10px}.board{grid-template-columns:minmax(0,1fr) 15% minmax(0,1fr);--height:39px;margin-top:10px}.rank{padding:0 5px;gap:5px;font-size:12px}.rank b,.rank em{font-size:12px}.rank span{font-weight:550}.hd{font-size:12px}.legend{font-size:12px;gap:6px}.version{gap:5px}.version b{font-size:12px}.lab{gap:6px;padding:8px}.cost{grid-template-columns:6.3em 1fr 2em}.aux{display:none}th,td{padding:7px 3px;font-size:12px}.small{font-size:12px}}
+@media(max-width:370px){section,.box{padding:10px}.rank span{font-size:11px}.rank{padding:0 4px;gap:3px}nav button{font-size:12px}.version span{min-width:60px}.rank b,.rank em{font-size:11px}header strong{font-size:16px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><strong>DeltaWeave</strong><span>检索缓存<span class="scope">　/　两份快照间的增量更新</span>　·　离线回放</span></header>
+<main>
+<h1>第一名降到第四，谁会补位？</h1>
+<p class="lead">工具只返回前两份文档。依次切换五次模拟更新，看看哪些文档变了，哪些需要重新读取。</p>
+<nav aria-label="选择一次更新" id="events"></nav>
+<div class="layout" aria-live="polite">
+<div class="box">
+<h2 id="title"></h2>
+<div class="board">
+<div class="hd"><b>更新前</b><span>优先级</span></div><div></div><div class="hd"><b>更新后</b><span>优先级</span></div>
+<div id="before" class="lane"></div>
+<svg id="paths" viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="after" class="lane"></div>
+</div>
+<div class="legend small"><span>前两名</span><span>本次改动</span>数值越小，排名越靠前</div>
+</div>
+<div class="box">
+<h2 id="verdict"></h2>
+<div class="result">
+<div class="row">旧榜加改动行<b id="naive"></b></div>
+<div class="row">完整排序<b id="gold"></b></div>
+<p id="reason"></p>
+</div>
+<div class="row"><strong>本次解码行数</strong><small class="small">三种方法均与全量一致</small></div>
+<div id="costs"></div>
+<p id="saved" class="small"></p>
+</div>
+</div>
+
+<section class="group">
+<div>
+<div class="row wrap"><h2>对照 PyPI 索引</h2><select id="project" aria-label="PyPI 项目"></select></div>
+<div id="versions"></div>
+</div>
+<div>
+<strong id="pypi-result"></strong>
+<p class="small">只取两个日期索引中的非预发布版本，从高到低排序。这里只查版本名，未排除撤回版本，也不判断能否安装。下方可切换到依赖求解，检查完整会话。</p>
+</div>
+</section>
+<section>
+<h2>多留几个候补，什么时候划算？</h2>
+<div class="lab">
+<label>场景<select id="case" aria-label="选择测试场景"></select></label>
+<label id="scale">每组<select id="size" aria-label="每组行数"><option value="6">6 行</option><option value="100" selected>100 行</option></select></label>
+</div>
+<p class="small" id="scenario"></p>
+<table>
+<thead><tr><th>方法</th><th>更新解码行</th><th>补查次数</th><th>累计 ms</th><th class="aux">范围 ms</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<p class="small" id="note"></p>
+<p class="small">解码行数只计更新后将候选从 JSON 还原的次数，另有索引查找和行内容比较。累计时间含初始化、首轮查询、提交和后续查询，取本机七次运行的中位数。补查指已知名次不够时读取剩余候选，横线表示该方法没有这个步骤。所有场景均未运行模型。</p>
+</section>
+</main>
+<footer><span>前三名实验与完整会话均可复算</span><code>PYTHONPATH=src python3 scripts/benchmark_ranked.py verify experiments/ranked-v1</code></footer>
+<script type="application/json" id="data">__RANKED_EVIDENCE__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), evidence=JSON.parse(el('data').textContent);
+const put=(tag,root,text,cl='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cl;root.appendChild(n);return n};
+const labels=['末位新增','首位降级','末位升至第一','来源替换','正文修改'];
+const titles=['新增 E，排在第五','A 从第一降到第四','E 从第五升到第一','F 接替 B，正文相同','F 的正文更新了'];
+const reasons=[
+ 'E 的新排名低于第二名。比较它的排序键就知道无需改动返回值。',
+ 'C 没有改动，也不在旧榜里。只看 A、B 会让 A 留在前两名。多留一个候补名次已经足以找回 C。',
+ '插入榜首后，E 和原第一名 B 都不比旧第二名 C 差。没有改动的榜外行无法挤进来。',
+ '旧文档 B 被删除，F 接替它。返回的正文还是“到账时间”，之后要追踪的文档已经变成 F。',
+ '上次换来源时如果只比较正文，继续订阅 B，这次就可能漏掉 F 的新内容。'];
+const runNames={'coarse':'按项目重查','ranked':'只留前两名','ranked+3':'多留三名'};
+function show(i){
+ const prev=evidence.cases[i-1],now=evidence.cases[i];
+ [...el('events').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j+1===i)));
+ el('title').textContent=titles[i-1]; el('reason').textContent=reasons[i-1];
+ for(const [id,frame,other] of [['before',prev,now],['after',now,prev]]){
+   const lane=el(id);lane.replaceChildren();
+   frame.rows.forEach(row=>{
+     const edited=other.rows.every(r=>r.id!==row.id || r.rank!==row.rank || r.text!==row.text);
+     const div=put('div',lane,'','rank'+(frame.top.includes(row.id)?' in':'')+(edited?' edited':''));
+     put('b',div,row.id);put('span',div,row.text);put('em',div,row.rank);div.title=row.id+' · '+row.text+' · '+row.rank;
+   });
+ }
+ const svg=el('paths');svg.replaceChildren();
+ prev.rows.forEach((r,index)=>{
+   const aim=now.rows.findIndex(d=>d.id===r.id);if(aim<0)return;
+   const y=index*100+50,z=aim*100+50,p=document.createElementNS('http://www.w3.org/2000/svg','path');
+   p.setAttribute('d','M0,'+y+' C45,'+y+' 55,'+z+' 100,'+z);p.setAttribute('fill','none');
+   p.setAttribute('stroke',now.rows[aim].rank!==r.rank?'#b37650':now.top.includes(r.id)?'#26846e':'#c0cece');
+   p.setAttribute('vector-effect','non-scaling-stroke');p.setAttribute('stroke-width',aim===index?'1.4':'2.3');svg.append(p);
+ });
+ const wrong=now.top.join()!==now.shortcut.join();
+ el('verdict').textContent=wrong?'只看旧榜和改动行，漏了一条':'这次两种办法选出了相同的文档';
+ el('naive').className=wrong?'warn':'';el('naive').textContent=now.shortcut.join(' · ');el('gold').textContent=now.top.join(' · ');
+ const box=el('costs');box.replaceChildren();
+ for(const [key,name] of Object.entries(runNames)){
+   const run=now.runs[key],d=put('div',box,'','cost');put('span',d,name);
+   const rail=put('span',d,'','rail');put('i',rail,'').style.width=(100*run.decoded/now.rows.length)+'%';put('b',d,run.decoded);
+ }
+ el('saved').textContent=now.runs.ranked.task_recomputed?'返回正文有变化，读取它的任务也要重跑。':'返回正文没变，上层任务沿用原结果。查询收据记录当前来源。';
+}
+labels.forEach((name,i)=>{const b=put('button',el('events'),name);b.onclick=()=>show(i+1)});
+show(2);
+const pypi=evidence.panels.pypi;
+function versions(){
+ const g=el('project').value,box=el('versions');box.replaceChildren();
+ for(const [side,label] of [['before','10 月 28 日'],['after','12 月 26 日']]){
+   const line=put('div',box,'','version');put('span',line,label);
+   for(const [id,v] of pypi[side][g]){
+     put('b',line,v,pypi.before[g].some(([k])=>k===id)?'':'fresh');
+   }
+ }
+}
+for(const name of Object.keys(pypi.before))put('option',el('project'),name);
+el('project').value='httpx';el('project').onchange=versions;versions();
+el('pypi-result').textContent='2026 年两次观察中，'+Object.keys(pypi.before).length+' 个项目里有 '+pypi.changed+' 个换了前三名。按项目重查需解码 '+pypi.modes.coarse.update_decoded+' 行，保留前三名的排序键后只需 '+pypi.modes.ranked.update_decoded+' 行。';
+const patterns={demote:'第一名降到最后',promote:'最后一名升到第一',tail:'末尾新增',single:'只改一个组',mixed:'混合变更',dense:'全表改写',pypi:'PyPI 版本名',sessions:'完整依赖求解会话'};
+for(const [key,label] of Object.entries(patterns))put('option',el('case'),label).value=key;
+const methods={full:'全量重查',coarse:'项目范围',predicate:'完整条件',adaptive:'密度切换',snapshot:'快照比较',ranked:'保留前三名','ranked+3':'再留三名'};
+const ms=ns=>(ns/1e6).toFixed(1),fmt=n=>n.toLocaleString('en-US');
+function update(){
+ const pattern=el('case').value,simulation=!['sessions','pypi'].includes(pattern);
+ el('scale').hidden=!simulation;
+ const key=pattern+(simulation?'-'+el('size').value:''),panel=evidence.panels[key],box=el('metrics');
+ el('scenario').textContent=simulation?
+   '模拟 24 个分组，各取前三条。初次查询后更新 12 批，共 288 次复查，'+panel.changed+' 个列表发生变化。':
+   pattern==='pypi'?'两次索引的项目版本组合从 758 增至 766 个，新增记录合并为一次本地事务。':'37 份文件元数据增至 45 份。24 个查询各跑两次规则会话，核对求解、引用、版本绑定和最终展开结果。';
+ box.replaceChildren();
+ for(const [m,label] of Object.entries(methods)){
+   const t=evidence.ns[key][m],c=panel.modes[m],line=put('tr',box,'');
+   put('td',line,pattern==='sessions'&&m.startsWith('ranked')?m:label);
+   put('td',line,fmt(c.update_decoded));put('td',line,m.startsWith('ranked')&&pattern!=='sessions'?c.boundary_fallbacks:'—');
+   put('td',line,ms(t.median));put('td',line,ms(t.min)+' – '+ms(t.max),'aux');
+ }
+ el('note').textContent=pattern==='sessions'?'求解器需要完整候选集，ranked 和 ranked+3 在这里都不截取前三条，也没有候补名次的收益。':
+  '七种方法都与直接重排的正文顺序和来源 ID 一致。'+({demote:'这里每批让原第一名降到末位。若候补也用完了，就要补查。',dense:'每行都改了正文，无法跳过任何候选。',tail:'新文档全部排在末位，核对新行就能确认原榜仍然有效。',promote:'每批把最后一名提到第一，旧榜首两行依次后移。',single:'每批只改一组，其余组的候选没有变化。',mixed:'固定随机种子，混合改动正文、启用状态、分组和优先级。',pypi:'这 7 次变化都可以用旧榜和新增行完成复核。'})[pattern];
+}
+el('case').onchange=el('size').onchange=update;update();
+</script>
+</body>
+</html>

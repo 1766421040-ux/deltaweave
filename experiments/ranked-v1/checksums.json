@@ -1,0 +1,27 @@
+{
+  "source": {
+    "data/public/pypi-catalog.json": "968841203b47931ce00871fa5cb0258194fd1ac8a90544a060a68103d3ea66d1",
+    "docs/index-delta-protocol.md": "a1b112d66c10784ac253fa71e374c79d36f3a908f4d9a5ae7c07fdf17ccd9275",
+    "docs/ranked-protocol.md": "7cdb6f958f7484129ce8c95ac45d030144a7a8604631004ad4d52d74c3e9608b",
+    "experiments/index-delta-v1/checksums.json": "075b70d8efcb4f87504fe2196de6ad7bdaa48deae83168fb0cd0e6fb8e0043bd",
+    "scripts/benchmark_domain.py": "72b9739e38aaee36140ef50f65655865b5980d93900b519ac10ce9ad75be87e9",
+    "scripts/benchmark_index_delta.py": "1b0cc13f45114d743d4b4314eee9e71e2340bc51a9ba4e152e50bfdb21986e2a",
+    "scripts/benchmark_ranked.py": "7d630c6e6793e09579fea598113d97f57db1097ea55f6ea4e0b28a3388f2bfc7",
+    "scripts/index_evidence.py": "89d8f8656759ed4eb76cec0b36a80480be4501bfae75eb8c2dc3e72221c12f01",
+    "scripts/ranked_cases.py": "028d232a8cd81265702e563ddbe2a5cbeb7b525f24e61c7d18b7d70d8175f1ff",
+    "src/deltaweave/__init__.py": "949118c27c9c6a182264cc5b4ab0f18ca2454ab8de3d64030a0b37cf6701ecc8",
+    "src/deltaweave/domain.py": "9277c0ef43383cd3b0b1c12b99264f7e9e34315eee0cd7ae784239a6a7aa82b0",
+    "src/deltaweave/engine.py": "adad4b58f9fddcc5a2b1f554ba51f3abe8ae60847b650ada2f34b53fe76f154d",
+    "src/deltaweave/evidence.py": "a500113219525111c321e1d422cf851d54ba9403b0aef409b84b2a8b1210c687",
+    "src/deltaweave/learning_data.py": "29f13b7c823c5b93accd6974b8c25f03055a3a7e79b98fc0085f4e7aa2758c08",
+    "src/deltaweave/oracle.py": "87a50665b8bb2ce941b17490f4496a020245a60ab205e9cc9998e46d0d04aa04",
+    "src/deltaweave/provenance.py": "dbeb717825142228371cb9015bed201b75d20a291d61a658843f0c2050fa9780",
+    "src/deltaweave/ranked.py": "6315ead7ce2bb0ba4d7e0343463152ab6b49c4e3e205055a696c613c00bfc2fe",
+    "src/deltaweave/session.py": "f59731de25e14c28da185cb14bda4d1f1169aec8a093d5a9f0ddec90dd277551",
+    "src/deltaweave/store.py": "8edc01ae86f4735022018c1850f026fc90bce7df9ba401ca98f6738f116e0994"
+  },
+  "results": {
+    "results.json": "fdd7e13725918e0c28a6e7a8c8df9d9ed498803fe74396a3435bbc41551c5e3d",
+    "timings.json": "b5aca0b44a9c4741f170b1ece6b6b6fab7af29079e08ba977792562f2b78bc97"
+  }
+}

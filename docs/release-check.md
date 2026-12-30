@@ -1,12 +1,10 @@
-# 发布验收记录
+# v0.1.0 发布记录
 
-2026-10-28，在 macOS 27.0.1 / arm64、CPython 3.12.14 上完成独立 CPU 验收。使用 `/private/tmp` 下新建的虚拟环境，`include-system-site-packages = false`；执行命令时清除 `PYTHONPATH` 并设置 `PYTHONNOUSERSITE=1`。没有借用项目旧环境或相邻项目的测试依赖。
-
-最初独立环境验收通过 **105 个测试、57 个子测试；5 个可选模型测试跳过**。增加引用合同和发布包校验后，又把将发布的源码（排除所有 Git 忽略文件）复制到新临时目录，使用现有 CPU 测试环境完成 **133 passed、5 skipped、66 subtests passed**。后一次是干净源码检查，不冒称另建了全新环境。随后增加分片传输与中断恢复测试，当前源码本机全量测试为 **136 passed、5 skipped、72 subtests passed**。CPU 框架验收不替代模型实验；远端 CI 收据单列于下。
+本页记录 2026 年 10 月 28 日在 macOS 27.0.1、arm64、CPython 3.12.14 上的测试。首轮使用不继承系统包的新虚拟环境。后两轮复用该环境，分别测试待发布源码和补充分片下载后的版本。下表的测试数量对应当时的提交，当前命令见[首页](../README.md)。
 
 ## 安装与命令
 
-在源码仓库根目录执行以下流程；输出必须使用尚不存在的路径。下列环境路径写法便于复现，实际验收使用独立临时目录。
+在源码仓库根目录执行以下流程；输出必须使用尚不存在的路径。下列环境路径写法便于复现，运行时使用独立临时目录。
 
 ```bash
 python3.12 -m venv /tmp/deltaweave-release-env
@@ -34,9 +32,9 @@ python scripts/benchmark_domain.py --output /tmp/deltaweave-domain-new.json
 | 训练/评测脚本 `--help` 与 README 参数 | 参数匹配；没有执行训练或模型评测 |
 | README 本地链接与脚本路径 | 检查时全部存在 |
 
-这与 [CI 配置](../.github/workflows/ci.yml) 的 CPU 命令一致，但运行平台是本机 macOS。Ubuntu / Python 3.10 与 3.12 的远端矩阵结果需以实际 GitHub Actions 收据为准。
+当时的 Ubuntu 构建结果见下方两条 GitHub Actions 记录。[CI 配置](../.github/workflows/ci.yml)默认执行 CPU 路线。
 
-5 个跳过项有明确原因：3 个 tokenizer 集成测试缺 Transformers，1 个伪模型 CPU 循环缺可选 ML 库，1 个梯度检查缺 PyTorch。新环境中没有 torch、transformers、peft、accelerate 或 safetensors；纯合同测试仍运行。跳过不能视为模型功能通过。
+CPU 环境未安装模型依赖，因此跳过 3 项分词器测试、1 项小型模型运行测试和 1 项梯度检查。
 
 ## 数据库到回答与训练清单
 
@@ -70,15 +68,13 @@ python scripts/benchmark_domain.py --output /tmp/deltaweave-domain-new.json
 | `lineage.py` | `1a2b6dabe3317a0826005deb3882de914dbc749594ab2eea26e6d6f9054432e7` |
 | `evidence.py` | `a500113219525111c321e1d422cf851d54ba9403b0aef409b84b2a8b1210c687` |
 
-最终测试覆盖原子 `run_with_receipt` 与并发收据回归。历史 v3 成本报告对应 [source-v3 归档](../experiments/source-v3/)；不能把旧源码摘要写成当前源码。独立完成的 [最终成本 v4](../experiments/updates-final-v4.json) 已绑定当前 engine/store/runner 摘要；其成本与计时口径见结果报告，不能与这里的正确性检查混为同一次计时。
+测试包含原子 `run_with_receipt` 和并发场景。历史 v3 耗时对应[原始源码](../experiments/source-v3/)，[v4 成本实验](../experiments/updates-final-v4.json)在修正计时后重跑。核对历史时间请使用相应版本的 engine、store 和 runner。
 
 ## 版本与分发边界
 
-对最终 `src/`、`scripts/`、`tests/` 共 41 个 Python 文件使用 Python 3.10 语法模式解析，零语法错误。**本机没有运行 Python 3.10**，静态检查不证明其运行时和依赖组合通过。
+发布时对 `src/`、`scripts/`、`tests/` 下 41 个 Python 文件做了 3.10 语法检查。本机运行用 3.12，3.10 的实际运行由远端 CI 完成。
 
-本次构建成功的 wheel 包含 Python 模块，却不包含 `data/public/pypi-catalog.json` 或仓库根目录的 `scripts/`。因此当前受支持的复现入口是 **保留完整仓库的源码 checkout + editable 安装**；不能把该 wheel 当成自带数据和训练工具的独立分发包。没有测试从 sdist 或独立 wheel 完成全部演示，也没有发布 PyPI 包。
-
-本页 CPU 验收步骤未运行模型或调用 GPU。整个项目另已实际完成本机训练/评测；其行为与成本必须读取独立模型收据，不能从 CPU 测试通过推断。GitHub 发布结果以仓库与 Release 的实际回读核验为准。
+该版 wheel 只含 Python 模块，缺少 `data/public/pypi-catalog.json` 和脚本。运行示例请保留完整源码并以 editable 模式安装。没有向 PyPI 发布。
 
 ## GitHub 源码与远端 CI
 

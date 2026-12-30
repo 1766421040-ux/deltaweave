@@ -1,18 +1,16 @@
 project: DeltaWeave
 status: published_and_verified
-mode: research_and_local_execution
-user_decisions:
-  objective: Derive an effective and efficient knowledge-update framework coordinating Agent, RAG and SFT; validate locally and publish on GitHub.
-  priority: Research reasoning, correctness and update efficiency take priority over interface and implementation polish.
-  base_family: Official DeepSeek distilled checkpoint accepted.
-  domain: Unspecified; assistant may choose public or self-built data.
-  compute: Current Mac only; no cloud GPU or paid model API.
-  autonomy: Assistant decides direction and executes through validation and GitHub publication.
+snapshot: "v0.1.0, 2026-10-28"
+scope:
+  objective: Check whether a changed record requires a tool rerun, a new model call or a revised training label.
+  evaluation: Compare full and incremental execution on the same snapshot, then measure update cost and model decisions separately.
+  compute: Local Apple Silicon with 24 GB unified memory.
+  provenance: AI-assisted design, implementation and experiments.
 selected_choices:
   model: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
   model_revision: ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562
   domain: Versioned software dependency and compatibility knowledge, with independently checkable public metadata.
-  domain_status: AI selected finite public PyPI wheel metadata plus explicitly synthetic organization policies.
+  domain_status: Finite sample of PyPI wheel metadata with synthetic organization policies.
   storage: Managed local SQLite transaction/outbox and immutable in-memory published snapshots.
   default_execution: Coarse project scopes with classic equality cutoff; explicit full and adaptive alternatives.
   default_policy: Deterministic rule controller; local DeepSeek is a measured optional behavior route.
@@ -32,12 +30,11 @@ routes:
   - id: R5
     mechanism: Bound observation reference output with immutable host expansion; compare full and compressed evidence contexts.
     status: Independent 16-chain confirmation full 12/48, reference_context 12/48, reference 23/48. All three rule views 48/48. Output savings do not establish model reliability; optional experimental route only.
-invariants:
-  - No claim of algorithmic novelty before nearest-work and mechanism comparison.
-  - No test-derived training; future versions remain held out after protocol freeze.
-  - No model improvement claim based only on database or retrieval refresh.
-  - No free-form dependency completeness claim from graph bookkeeping alone.
-  - No generated statement is independent ground truth.
+checks:
+  - Compare observable outputs and citations, including empty results and newly eligible records.
+  - Keep training, development and confirmation data separate.
+  - Score model decisions separately from updates to the retrieval system.
+  - Validate selected package versions with an independent enumerator.
 completed:
   - Nearest-work audit and conditional consistency arguments, with novelty limits.
   - Official model revision and tokenizer boundary audit; actual MPS generation and two token-budget-matched LoRA runs.
@@ -52,7 +49,6 @@ publication:
   release: https://github.com/1766421040-ux/deltaweave/releases/tag/v0.1.0
   tag_commit: d7d25ad2d429855ce716738b7292ccca6542c09f
   verification_receipt: experiments/release-verification.json
-next_steps: []
 unresolved_research_limits:
   - No universal optimality, arbitrary semantic-retrieval completeness, or production distributed-CDC claim.
   - Optional model still fails unseen combinations and long evidence; the rule controller remains the default.

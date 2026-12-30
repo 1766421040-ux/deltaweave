@@ -1,0 +1,1743 @@
+{
+  "finite": {
+    "pairs_with_limit": 31250,
+    "reserves_checked": [
+      0,
+      1
+    ],
+    "unchecked_misses": 1464,
+    "including_id_only": 278
+  },
+  "demo": [
+    {
+      "rows": [
+        {
+          "id": "A",
+          "rank": 10,
+          "active": true,
+          "project": "p",
+          "text": "退款范围"
+        },
+        {
+          "id": "B",
+          "rank": 20,
+          "active": true,
+          "project": "p",
+          "text": "到账时间"
+        },
+        {
+          "id": "C",
+          "rank": 30,
+          "active": true,
+          "project": "p",
+          "text": "退款明细"
+        },
+        {
+          "id": "D",
+          "rank": 40,
+          "active": true,
+          "project": "p",
+          "text": "发票说明"
+        }
+      ],
+      "top": [
+        "A",
+        "B"
+      ],
+      "shortcut": [
+        "A",
+        "B"
+      ],
+      "runs": {
+        "coarse": {
+          "decoded": 4,
+          "task_recomputed": true,
+          "strategy": "project",
+          "ranks": 0
+        },
+        "ranked": {
+          "decoded": 4,
+          "task_recomputed": true,
+          "strategy": "initial",
+          "ranks": 2
+        },
+        "ranked+3": {
+          "decoded": 4,
+          "task_recomputed": true,
+          "strategy": "initial",
+          "ranks": 4
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "id": "A",
+          "rank": 10,
+          "active": true,
+          "project": "p",
+          "text": "退款范围"
+        },
+        {
+          "id": "B",
+          "rank": 20,
+          "active": true,
+          "project": "p",
+          "text": "到账时间"
+        },
+        {
+          "id": "C",
+          "rank": 30,
+          "active": true,
+          "project": "p",
+          "text": "退款明细"
+        },
+        {
+          "id": "D",
+          "rank": 40,
+          "active": true,
+          "project": "p",
+          "text": "发票说明"
+        },
+        {
+          "id": "E",
+          "rank": 50,
+          "active": true,
+          "project": "p",
+          "text": "改签费用"
+        }
+      ],
+      "top": [
+        "A",
+        "B"
+      ],
+      "shortcut": [
+        "A",
+        "B"
+      ],
+      "runs": {
+        "coarse": {
+          "decoded": 5,
+          "task_recomputed": false,
+          "strategy": "project",
+          "ranks": 0
+        },
+        "ranked": {
+          "decoded": 1,
+          "task_recomputed": false,
+          "strategy": "tail",
+          "ranks": 2
+        },
+        "ranked+3": {
+          "decoded": 1,
+          "task_recomputed": false,
+          "strategy": "tail",
+          "ranks": 5
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "id": "B",
+          "rank": 20,
+          "active": true,
+          "project": "p",
+          "text": "到账时间"
+        },
+        {
+          "id": "C",
+          "rank": 30,
+          "active": true,
+          "project": "p",
+          "text": "退款明细"
+        },
+        {
+          "id": "D",
+          "rank": 40,
+          "active": true,
+          "project": "p",
+          "text": "发票说明"
+        },
+        {
+          "id": "A",
+          "rank": 45,
+          "active": true,
+          "project": "p",
+          "text": "退款范围"
+        },
+        {
+          "id": "E",
+          "rank": 50,
+          "active": true,
+          "project": "p",
+          "text": "改签费用"
+        }
+      ],
+      "top": [
+        "B",
+        "C"
+      ],
+      "shortcut": [
+        "B",
+        "A"
+      ],
+      "runs": {
+        "coarse": {
+          "decoded": 5,
+          "task_recomputed": true,
+          "strategy": "project",
+          "ranks": 0
+        },
+        "ranked": {
+          "decoded": 5,
+          "task_recomputed": true,
+          "strategy": "refill",
+          "ranks": 2
+        },
+        "ranked+3": {
+          "decoded": 3,
+          "task_recomputed": true,
+          "strategy": "merge",
+          "ranks": 5
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "id": "E",
+          "rank": 15,
+          "active": true,
+          "project": "p",
+          "text": "改签费用"
+        },
+        {
+          "id": "B",
+          "rank": 20,
+          "active": true,
+          "project": "p",
+          "text": "到账时间"
+        },
+        {
+          "id": "C",
+          "rank": 30,
+          "active": true,
+          "project": "p",
+          "text": "退款明细"
+        },
+        {
+          "id": "D",
+          "rank": 40,
+          "active": true,
+          "project": "p",
+          "text": "发票说明"
+        },
+        {
+          "id": "A",
+          "rank": 45,
+          "active": true,
+          "project": "p",
+          "text": "退款范围"
+        }
+      ],
+      "top": [
+        "E",
+        "B"
+      ],
+      "shortcut": [
+        "E",
+        "B"
+      ],
+      "runs": {
+        "coarse": {
+          "decoded": 5,
+          "task_recomputed": true,
+          "strategy": "project",
+          "ranks": 0
+        },
+        "ranked": {
+          "decoded": 2,
+          "task_recomputed": true,
+          "strategy": "merge",
+          "ranks": 2
+        },
+        "ranked+3": {
+          "decoded": 2,
+          "task_recomputed": true,
+          "strategy": "merge",
+          "ranks": 5
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "id": "E",
+          "rank": 15,
+          "active": true,
+          "project": "p",
+          "text": "改签费用"
+        },
+        {
+          "id": "F",
+          "rank": 19,
+          "active": true,
+          "project": "p",
+          "text": "到账时间"
+        },
+        {
+          "id": "C",
+          "rank": 30,
+          "active": true,
+          "project": "p",
+          "text": "退款明细"
+        },
+        {
+          "id": "D",
+          "rank": 40,
+          "active": true,
+          "project": "p",
+          "text": "发票说明"
+        },
+        {
+          "id": "A",
+          "rank": 45,
+          "active": true,
+          "project": "p",
+          "text": "退款范围"
+        }
+      ],
+      "top": [
+        "E",
+        "F"
+      ],
+      "shortcut": [
+        "E",
+        "F"
+      ],
+      "runs": {
+        "coarse": {
+          "decoded": 5,
+          "task_recomputed": false,
+          "strategy": "project",
+          "ranks": 0
+        },
+        "ranked": {
+          "decoded": 2,
+          "task_recomputed": false,
+          "strategy": "merge",
+          "ranks": 2
+        },
+        "ranked+3": {
+          "decoded": 2,
+          "task_recomputed": false,
+          "strategy": "merge",
+          "ranks": 5
+        }
+      }
+    },
+    {
+      "rows": [
+        {
+          "id": "E",
+          "rank": 15,
+          "active": true,
+          "project": "p",
+          "text": "改签费用"
+        },
+        {
+          "id": "F",
+          "rank": 19,
+          "active": true,
+          "project": "p",
+          "text": "到账时间与进度查询"
+        },
+        {
+          "id": "C",
+          "rank": 30,
+          "active": true,
+          "project": "p",
+          "text": "退款明细"
+        },
+        {
+          "id": "D",
+          "rank": 40,
+          "active": true,
+          "project": "p",
+          "text": "发票说明"
+        },
+        {
+          "id": "A",
+          "rank": 45,
+          "active": true,
+          "project": "p",
+          "text": "退款范围"
+        }
+      ],
+      "top": [
+        "E",
+        "F"
+      ],
+      "shortcut": [
+        "E",
+        "F"
+      ],
+      "runs": {
+        "coarse": {
+          "decoded": 5,
+          "task_recomputed": true,
+          "strategy": "project",
+          "ranks": 0
+        },
+        "ranked": {
+          "decoded": 2,
+          "task_recomputed": true,
+          "strategy": "merge",
+          "ranks": 2
+        },
+        "ranked+3": {
+          "decoded": 2,
+          "task_recomputed": true,
+          "strategy": "merge",
+          "ranks": 5
+        }
+      }
+    }
+  ],
+  "workloads": {
+    "sessions": {
+      "requests": 48,
+      "model_calls": 0,
+      "modes": {
+        "full": {
+          "cold_decoded": 54,
+          "update_decoded": 62,
+          "query_scans": 116,
+          "task_executions": 50,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 54,
+          "update_decoded": 31,
+          "query_scans": 85,
+          "task_executions": 43,
+          "guard_checks": 405
+        },
+        "predicate": {
+          "cold_decoded": 54,
+          "update_decoded": 31,
+          "query_scans": 85,
+          "task_executions": 43,
+          "guard_checks": 405
+        },
+        "adaptive": {
+          "cold_decoded": 54,
+          "update_decoded": 31,
+          "query_scans": 85,
+          "task_executions": 43,
+          "guard_checks": 405
+        },
+        "snapshot": {
+          "cold_decoded": 54,
+          "update_decoded": 31,
+          "query_scans": 85,
+          "event_visits": 0,
+          "row_comparisons": 45,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 43,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 54,
+          "update_decoded": 31,
+          "query_scans": 85,
+          "event_visits": 0,
+          "row_comparisons": 45,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 43,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 54,
+          "update_decoded": 31,
+          "query_scans": 85,
+          "event_visits": 0,
+          "row_comparisons": 45,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 43,
+          "guard_checks": 0
+        }
+      }
+    },
+    "pypi": {
+      "requests": 24,
+      "changed": 7,
+      "answers_sha256": "1f3d1a1f19b6f7eb729bb59b0c126ae44da31b8354384941b82102ca31f0871c",
+      "before": {
+        "requests": [
+          [
+            "requests==2.34.2",
+            "2.34.2"
+          ],
+          [
+            "requests==2.34.1",
+            "2.34.1"
+          ],
+          [
+            "requests==2.34.0",
+            "2.34.0"
+          ]
+        ],
+        "urllib3": [
+          [
+            "urllib3==2.8.0",
+            "2.8.0"
+          ],
+          [
+            "urllib3==2.7.0",
+            "2.7.0"
+          ],
+          [
+            "urllib3==2.6.3",
+            "2.6.3"
+          ]
+        ],
+        "idna": [
+          [
+            "idna==3.20",
+            "3.20"
+          ],
+          [
+            "idna==3.19",
+            "3.19"
+          ],
+          [
+            "idna==3.18",
+            "3.18"
+          ]
+        ],
+        "charset-normalizer": [
+          [
+            "charset-normalizer==3.5.2",
+            "3.5.2"
+          ],
+          [
+            "charset-normalizer==3.5.1",
+            "3.5.1"
+          ],
+          [
+            "charset-normalizer==3.5.0",
+            "3.5.0"
+          ]
+        ],
+        "certifi": [
+          [
+            "certifi==2026.10.23",
+            "2026.10.23"
+          ],
+          [
+            "certifi==2026.10.19",
+            "2026.10.19"
+          ],
+          [
+            "certifi==2026.10.18",
+            "2026.10.18"
+          ]
+        ],
+        "httpx": [
+          [
+            "httpx==0.28.1",
+            "0.28.1"
+          ],
+          [
+            "httpx==0.28.0",
+            "0.28.0"
+          ],
+          [
+            "httpx==0.27.2",
+            "0.27.2"
+          ]
+        ],
+        "httpcore": [
+          [
+            "httpcore==1.0.9",
+            "1.0.9"
+          ],
+          [
+            "httpcore==1.0.8",
+            "1.0.8"
+          ],
+          [
+            "httpcore==1.0.7",
+            "1.0.7"
+          ]
+        ],
+        "anyio": [
+          [
+            "anyio==4.15.1",
+            "4.15.1"
+          ],
+          [
+            "anyio==4.15.0",
+            "4.15.0"
+          ],
+          [
+            "anyio==4.14.2",
+            "4.14.2"
+          ]
+        ],
+        "sniffio": [
+          [
+            "sniffio==1.3.1",
+            "1.3.1"
+          ],
+          [
+            "sniffio==1.3.0",
+            "1.3.0"
+          ],
+          [
+            "sniffio==1.2.0",
+            "1.2.0"
+          ]
+        ],
+        "h11": [
+          [
+            "h11==0.16.0",
+            "0.16.0"
+          ],
+          [
+            "h11==0.15.0",
+            "0.15.0"
+          ],
+          [
+            "h11==0.14.0",
+            "0.14.0"
+          ]
+        ],
+        "typing-extensions": [
+          [
+            "typing-extensions==4.16.0",
+            "4.16.0"
+          ],
+          [
+            "typing-extensions==4.15.0",
+            "4.15.0"
+          ],
+          [
+            "typing-extensions==4.14.1",
+            "4.14.1"
+          ]
+        ],
+        "exceptiongroup": [
+          [
+            "exceptiongroup==1.3.1",
+            "1.3.1"
+          ],
+          [
+            "exceptiongroup==1.3.0",
+            "1.3.0"
+          ],
+          [
+            "exceptiongroup==1.2.2",
+            "1.2.2"
+          ]
+        ]
+      },
+      "after": {
+        "requests": [
+          [
+            "requests==2.34.2",
+            "2.34.2"
+          ],
+          [
+            "requests==2.34.1",
+            "2.34.1"
+          ],
+          [
+            "requests==2.34.0",
+            "2.34.0"
+          ]
+        ],
+        "urllib3": [
+          [
+            "urllib3==2.8.1",
+            "2.8.1"
+          ],
+          [
+            "urllib3==2.8.0",
+            "2.8.0"
+          ],
+          [
+            "urllib3==2.7.0",
+            "2.7.0"
+          ]
+        ],
+        "idna": [
+          [
+            "idna==3.22",
+            "3.22"
+          ],
+          [
+            "idna==3.21",
+            "3.21"
+          ],
+          [
+            "idna==3.20",
+            "3.20"
+          ]
+        ],
+        "charset-normalizer": [
+          [
+            "charset-normalizer==3.5.3",
+            "3.5.3"
+          ],
+          [
+            "charset-normalizer==3.5.2",
+            "3.5.2"
+          ],
+          [
+            "charset-normalizer==3.5.1",
+            "3.5.1"
+          ]
+        ],
+        "certifi": [
+          [
+            "certifi==2026.11.20",
+            "2026.11.20"
+          ],
+          [
+            "certifi==2026.10.23",
+            "2026.10.23"
+          ],
+          [
+            "certifi==2026.10.19",
+            "2026.10.19"
+          ]
+        ],
+        "httpx": [
+          [
+            "httpx==0.29.0",
+            "0.29.0"
+          ],
+          [
+            "httpx==0.28.1",
+            "0.28.1"
+          ],
+          [
+            "httpx==0.28.0",
+            "0.28.0"
+          ]
+        ],
+        "httpcore": [
+          [
+            "httpcore==1.0.9",
+            "1.0.9"
+          ],
+          [
+            "httpcore==1.0.8",
+            "1.0.8"
+          ],
+          [
+            "httpcore==1.0.7",
+            "1.0.7"
+          ]
+        ],
+        "anyio": [
+          [
+            "anyio==4.16.0",
+            "4.16.0"
+          ],
+          [
+            "anyio==4.15.1",
+            "4.15.1"
+          ],
+          [
+            "anyio==4.15.0",
+            "4.15.0"
+          ]
+        ],
+        "sniffio": [
+          [
+            "sniffio==1.3.1",
+            "1.3.1"
+          ],
+          [
+            "sniffio==1.3.0",
+            "1.3.0"
+          ],
+          [
+            "sniffio==1.2.0",
+            "1.2.0"
+          ]
+        ],
+        "h11": [
+          [
+            "h11==0.16.0",
+            "0.16.0"
+          ],
+          [
+            "h11==0.15.0",
+            "0.15.0"
+          ],
+          [
+            "h11==0.14.0",
+            "0.14.0"
+          ]
+        ],
+        "typing-extensions": [
+          [
+            "typing-extensions==4.16.0",
+            "4.16.0"
+          ],
+          [
+            "typing-extensions==4.15.0",
+            "4.15.0"
+          ],
+          [
+            "typing-extensions==4.14.1",
+            "4.14.1"
+          ]
+        ],
+        "exceptiongroup": [
+          [
+            "exceptiongroup==1.3.2",
+            "1.3.2"
+          ],
+          [
+            "exceptiongroup==1.3.1",
+            "1.3.1"
+          ],
+          [
+            "exceptiongroup==1.3.0",
+            "1.3.0"
+          ]
+        ]
+      },
+      "modes": {
+        "full": {
+          "cold_decoded": 698,
+          "update_decoded": 706,
+          "query_scans": 1404,
+          "task_executions": 24,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 698,
+          "update_decoded": 424,
+          "query_scans": 1122,
+          "task_executions": 19,
+          "guard_checks": 69
+        },
+        "predicate": {
+          "cold_decoded": 698,
+          "update_decoded": 424,
+          "query_scans": 1122,
+          "task_executions": 19,
+          "guard_checks": 69
+        },
+        "adaptive": {
+          "cold_decoded": 698,
+          "update_decoded": 424,
+          "query_scans": 1122,
+          "task_executions": 19,
+          "guard_checks": 69
+        },
+        "snapshot": {
+          "cold_decoded": 698,
+          "update_decoded": 424,
+          "query_scans": 1122,
+          "event_visits": 88,
+          "row_comparisons": 14,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 19,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 698,
+          "update_decoded": 21,
+          "query_scans": 719,
+          "event_visits": 88,
+          "row_comparisons": 14,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 7,
+          "tail_reuses": 0,
+          "task_executions": 19,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 698,
+          "update_decoded": 21,
+          "query_scans": 719,
+          "event_visits": 88,
+          "row_comparisons": 14,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 7,
+          "tail_reuses": 0,
+          "task_executions": 19,
+          "guard_checks": 0
+        }
+      }
+    },
+    "tail-6": {
+      "requests": 312,
+      "changed": 0,
+      "answers_sha256": "ab62fc39bc945d5f9a92c07081bea8ec88b0645d7e1da40e0f845889f533207e",
+      "modes": {
+        "full": {
+          "cold_decoded": 144,
+          "update_decoded": 3600,
+          "query_scans": 3744,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 144,
+          "update_decoded": 3600,
+          "query_scans": 3744,
+          "task_executions": 24,
+          "guard_checks": 3600
+        },
+        "predicate": {
+          "cold_decoded": 144,
+          "update_decoded": 3600,
+          "query_scans": 3744,
+          "task_executions": 24,
+          "guard_checks": 3600
+        },
+        "adaptive": {
+          "cold_decoded": 144,
+          "update_decoded": 3600,
+          "query_scans": 3744,
+          "task_executions": 24,
+          "guard_checks": 3600
+        },
+        "snapshot": {
+          "cold_decoded": 144,
+          "update_decoded": 3600,
+          "query_scans": 3744,
+          "event_visits": 0,
+          "row_comparisons": 3600,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 24,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 144,
+          "update_decoded": 288,
+          "query_scans": 432,
+          "event_visits": 0,
+          "row_comparisons": 3600,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 288,
+          "task_executions": 24,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 144,
+          "update_decoded": 288,
+          "query_scans": 432,
+          "event_visits": 0,
+          "row_comparisons": 3600,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 288,
+          "task_executions": 24,
+          "guard_checks": 0
+        }
+      }
+    },
+    "tail-100": {
+      "requests": 312,
+      "changed": 0,
+      "answers_sha256": "ab62fc39bc945d5f9a92c07081bea8ec88b0645d7e1da40e0f845889f533207e",
+      "modes": {
+        "full": {
+          "cold_decoded": 2400,
+          "update_decoded": 30672,
+          "query_scans": 33072,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 2400,
+          "update_decoded": 30672,
+          "query_scans": 33072,
+          "task_executions": 24,
+          "guard_checks": 3600
+        },
+        "predicate": {
+          "cold_decoded": 2400,
+          "update_decoded": 30672,
+          "query_scans": 33072,
+          "task_executions": 24,
+          "guard_checks": 3600
+        },
+        "adaptive": {
+          "cold_decoded": 2400,
+          "update_decoded": 30672,
+          "query_scans": 33072,
+          "task_executions": 24,
+          "guard_checks": 3600
+        },
+        "snapshot": {
+          "cold_decoded": 2400,
+          "update_decoded": 30672,
+          "query_scans": 33072,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 24,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 2400,
+          "update_decoded": 288,
+          "query_scans": 2688,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 288,
+          "task_executions": 24,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 2400,
+          "update_decoded": 288,
+          "query_scans": 2688,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 288,
+          "task_executions": 24,
+          "guard_checks": 0
+        }
+      }
+    },
+    "promote-6": {
+      "requests": 312,
+      "changed": 288,
+      "answers_sha256": "947c1af741f1bedcab17b9654476214e0ea6ae715d2e77a716610a9e6abe8fb7",
+      "modes": {
+        "full": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "predicate": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "adaptive": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "snapshot": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 144,
+          "update_decoded": 864,
+          "query_scans": 1008,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 144,
+          "update_decoded": 864,
+          "query_scans": 1008,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        }
+      }
+    },
+    "promote-100": {
+      "requests": 312,
+      "changed": 288,
+      "answers_sha256": "b74e05f82453e0e4ecaf0083e462e4ac6fb97d15ffa566844a76681a9a54adda",
+      "modes": {
+        "full": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "predicate": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "adaptive": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "snapshot": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 2400,
+          "update_decoded": 864,
+          "query_scans": 3264,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 2400,
+          "update_decoded": 864,
+          "query_scans": 3264,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        }
+      }
+    },
+    "demote-6": {
+      "requests": 312,
+      "changed": 288,
+      "answers_sha256": "4f7faf2cf97acdd2de81b0a1cc6927b2a1cebdc1139a77d9c3859f638cbf2641",
+      "modes": {
+        "full": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "predicate": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "adaptive": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "snapshot": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 288,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 144,
+          "update_decoded": 1152,
+          "query_scans": 1296,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        }
+      }
+    },
+    "demote-100": {
+      "requests": 312,
+      "changed": 288,
+      "answers_sha256": "35801dc993d317087892802fe0bc77f10578bf11c38e95a2f2e74e0ca1021a6e",
+      "modes": {
+        "full": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "predicate": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "adaptive": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 3600
+        },
+        "snapshot": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 288,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 2400,
+          "update_decoded": 8064,
+          "query_scans": 10464,
+          "event_visits": 6912,
+          "row_comparisons": 288,
+          "boundary_fallbacks": 72,
+          "prefix_merges": 216,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        }
+      }
+    },
+    "single-6": {
+      "requests": 312,
+      "changed": 12,
+      "answers_sha256": "08e39d0997b11b7eaa94694b0b73f536e7437830d03cbb4f50e05c5f919f2e04",
+      "modes": {
+        "full": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 144,
+          "update_decoded": 72,
+          "query_scans": 216,
+          "task_executions": 36,
+          "guard_checks": 288
+        },
+        "predicate": {
+          "cold_decoded": 144,
+          "update_decoded": 72,
+          "query_scans": 216,
+          "task_executions": 36,
+          "guard_checks": 288
+        },
+        "adaptive": {
+          "cold_decoded": 144,
+          "update_decoded": 72,
+          "query_scans": 216,
+          "task_executions": 36,
+          "guard_checks": 288
+        },
+        "snapshot": {
+          "cold_decoded": 144,
+          "update_decoded": 72,
+          "query_scans": 216,
+          "event_visits": 288,
+          "row_comparisons": 12,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 36,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 144,
+          "update_decoded": 36,
+          "query_scans": 180,
+          "event_visits": 288,
+          "row_comparisons": 12,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 12,
+          "tail_reuses": 0,
+          "task_executions": 36,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 144,
+          "update_decoded": 36,
+          "query_scans": 180,
+          "event_visits": 288,
+          "row_comparisons": 12,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 12,
+          "tail_reuses": 0,
+          "task_executions": 36,
+          "guard_checks": 0
+        }
+      }
+    },
+    "single-100": {
+      "requests": 312,
+      "changed": 12,
+      "answers_sha256": "bd9bd11cc64b1e5bc7115620bb2cb017f47c5782d560367a5f020305f949b8bd",
+      "modes": {
+        "full": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 2400,
+          "update_decoded": 1200,
+          "query_scans": 3600,
+          "task_executions": 36,
+          "guard_checks": 288
+        },
+        "predicate": {
+          "cold_decoded": 2400,
+          "update_decoded": 1200,
+          "query_scans": 3600,
+          "task_executions": 36,
+          "guard_checks": 288
+        },
+        "adaptive": {
+          "cold_decoded": 2400,
+          "update_decoded": 1200,
+          "query_scans": 3600,
+          "task_executions": 36,
+          "guard_checks": 288
+        },
+        "snapshot": {
+          "cold_decoded": 2400,
+          "update_decoded": 1200,
+          "query_scans": 3600,
+          "event_visits": 288,
+          "row_comparisons": 12,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 36,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 2400,
+          "update_decoded": 36,
+          "query_scans": 2436,
+          "event_visits": 288,
+          "row_comparisons": 12,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 12,
+          "tail_reuses": 0,
+          "task_executions": 36,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 2400,
+          "update_decoded": 36,
+          "query_scans": 2436,
+          "event_visits": 288,
+          "row_comparisons": 12,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 12,
+          "tail_reuses": 0,
+          "task_executions": 36,
+          "guard_checks": 0
+        }
+      }
+    },
+    "mixed-6": {
+      "requests": 312,
+      "changed": 136,
+      "answers_sha256": "d088b8afc82d5acf819dc2bdb8f3bbb125d4f3a925b7e600583a2527a22986f4",
+      "modes": {
+        "full": {
+          "cold_decoded": 144,
+          "update_decoded": 1289,
+          "query_scans": 1433,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 144,
+          "update_decoded": 969,
+          "query_scans": 1113,
+          "task_executions": 160,
+          "guard_checks": 3959
+        },
+        "predicate": {
+          "cold_decoded": 144,
+          "update_decoded": 862,
+          "query_scans": 1006,
+          "task_executions": 160,
+          "guard_checks": 4431
+        },
+        "adaptive": {
+          "cold_decoded": 144,
+          "update_decoded": 969,
+          "query_scans": 1113,
+          "task_executions": 160,
+          "guard_checks": 3959
+        },
+        "snapshot": {
+          "cold_decoded": 144,
+          "update_decoded": 797,
+          "query_scans": 941,
+          "event_visits": 0,
+          "row_comparisons": 1289,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 160,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 144,
+          "update_decoded": 527,
+          "query_scans": 671,
+          "event_visits": 0,
+          "row_comparisons": 1289,
+          "boundary_fallbacks": 60,
+          "prefix_merges": 79,
+          "tail_reuses": 31,
+          "task_executions": 160,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 144,
+          "update_decoded": 464,
+          "query_scans": 608,
+          "event_visits": 0,
+          "row_comparisons": 1289,
+          "boundary_fallbacks": 1,
+          "prefix_merges": 138,
+          "tail_reuses": 44,
+          "task_executions": 160,
+          "guard_checks": 0
+        }
+      }
+    },
+    "mixed-100": {
+      "requests": 312,
+      "changed": 8,
+      "answers_sha256": "ee66b08aed15904e39a72857b46ab902d3d021fab7198693872caef62afd313f",
+      "modes": {
+        "full": {
+          "cold_decoded": 2400,
+          "update_decoded": 28258,
+          "query_scans": 30658,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 2400,
+          "update_decoded": 20613,
+          "query_scans": 23013,
+          "task_executions": 32,
+          "guard_checks": 4220
+        },
+        "predicate": {
+          "cold_decoded": 2400,
+          "update_decoded": 20613,
+          "query_scans": 23013,
+          "task_executions": 32,
+          "guard_checks": 4221
+        },
+        "adaptive": {
+          "cold_decoded": 2400,
+          "update_decoded": 20613,
+          "query_scans": 23013,
+          "task_executions": 32,
+          "guard_checks": 4220
+        },
+        "snapshot": {
+          "cold_decoded": 2400,
+          "update_decoded": 14567,
+          "query_scans": 16967,
+          "event_visits": 6840,
+          "row_comparisons": 207,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 32,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 2400,
+          "update_decoded": 797,
+          "query_scans": 3197,
+          "event_visits": 6840,
+          "row_comparisons": 207,
+          "boundary_fallbacks": 6,
+          "prefix_merges": 3,
+          "tail_reuses": 139,
+          "task_executions": 32,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 2400,
+          "update_decoded": 229,
+          "query_scans": 2629,
+          "event_visits": 6840,
+          "row_comparisons": 207,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 9,
+          "tail_reuses": 139,
+          "task_executions": 32,
+          "guard_checks": 0
+        }
+      }
+    },
+    "dense-6": {
+      "requests": 312,
+      "changed": 288,
+      "answers_sha256": "7297c01cf3af992021a0cf085a8027b3355601ce4103787345e688ea191d313f",
+      "modes": {
+        "full": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 20160
+        },
+        "predicate": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 20160
+        },
+        "adaptive": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "snapshot": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 144,
+          "update_decoded": 1728,
+          "query_scans": 1872,
+          "event_visits": 0,
+          "row_comparisons": 1728,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        }
+      }
+    },
+    "dense-100": {
+      "requests": 312,
+      "changed": 288,
+      "answers_sha256": "7297c01cf3af992021a0cf085a8027b3355601ce4103787345e688ea191d313f",
+      "modes": {
+        "full": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "coarse": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 331488
+        },
+        "predicate": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 331488
+        },
+        "adaptive": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "snapshot": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "event_visits": 0,
+          "row_comparisons": 28800,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 0,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "event_visits": 0,
+          "row_comparisons": 28800,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        },
+        "ranked+3": {
+          "cold_decoded": 2400,
+          "update_decoded": 28800,
+          "query_scans": 31200,
+          "event_visits": 0,
+          "row_comparisons": 28800,
+          "boundary_fallbacks": 0,
+          "prefix_merges": 288,
+          "tail_reuses": 0,
+          "task_executions": 312,
+          "guard_checks": 0
+        }
+      }
+    }
+  }
+}
